@@ -1,0 +1,360 @@
+<mvc:View controllerName="com.adient.ZQSPM_IC_CPRICE.controller.Main" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m"
+	xmlns:fb="sap.ui.comp.filterbar" xmlns:t="sap.ui.table" xmlns:core="sap.ui.core">
+	<App id="app">
+		<pages>
+			<Page id="page" title="{i18n>title}" busy="{objectView>/busy}" busyIndicatorDelay="{objectView>/delay}">
+				<content>
+					<fb:FilterBar reset="onReset" search="onSearch" class="FilterBarClass" showClearButton="true" showClearOnFB="true" id="filterBar"
+						clear="clearFilter">
+						<fb:filterGroupItems>
+							<fb:FilterGroupItem label='{/#SearchSA/SellingErp/@sap:label}' groupName='_sellingErp' mandatory='true' name='SellingErp'
+								visibleInAdvancedArea='true'>
+								<fb:control>
+									<Select selectedKey="{objectView>/SellingErp}" id='_SellingErp' change='onSelect'
+										items="{path: 'ThirdPartySrvModel>/ZQSPM_ERPLIST',templateShareable: false,length : '5000', sorter: { path: 'entity' }, filters: [{ path: 'AppType', operator: 'EQ', value1: 'IC' }, { path: 'Intent', operator: 'EQ', value1: 'Create' }]}">
+										<items>
+											<core:Item key="{ThirdPartySrvModel>entity}" text="{ThirdPartySrvModel>selling_erp_desc}"/>
+										</items>
+									</Select>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem label='{/#SearchSA/QspmSaNo/@sap:label}' groupName='_saNumber' name='QspmSaNo' visibleInAdvancedArea='true'>
+								<fb:control>
+									<Input value='{objectView>/QspmSaNo}' editable="{=${objectView>/SellingErp} !==''}"
+										maxLength="{path:'/#SearchSA/QspmSaNo/@maxLength', formatter:'parseInt'}"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem label='{/#SearchSA/CustomerCode/@sap:label}' groupName='ShiptoCustCode' name='CustomerCode' visibleInAdvancedArea='true'
+								mandatory='true'>
+								<fb:control>
+									<Input id='_ShiptoCustCode' value="{objectView>/CustomerCode}" valueHelpRequest="onValueHelpRequested" showValueHelp="true"
+										valueHelpOnly='true' editable="{= ${objectView>/SellingErp} !== '' }"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem label='{/#SearchSA/ShipFromSite/@sap:label}' groupName='shipFromSite' name='SiteCode' visibleInAdvancedArea='true'>
+								<fb:control>
+									<Input value="{objectView>/ShipFromSite}" id='_ShipSitesellERP' valueHelpRequest="onValueHelpRequested" showValueHelp="true"
+										valueHelpOnly='true' editable="{= ${objectView>/SellingErp} !== '' }"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem label='{/#SearchSA/SellingMatnr/@sap:label}' groupName='AdientMatnr' name='AdientMatnr' visibleInAdvancedArea='true'>
+								<fb:control>
+									<Input value="{objectView>/SellingMatnr}" id='SellingMatnrsellERP' valueHelpRequest="onValueHelpRequested" showValueHelp="true"
+										valueHelpOnly='true' editable="{= ${objectView>/SellingErp} !== '' }"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem mandatory='true' label='{/#SearchSA/BuyingErp/@sap:label}' groupName='buyingErp' name='BuyingErp'
+								visibleInAdvancedArea='true'>
+								<fb:control>
+									<Select selectedKey="{objectView>/BuyingErp}" change='onSelect'
+										items="{path: 'ThirdPartySrvModel>/ZQSPM_ERPLIST',templateShareable: false,length : '5000', sorter: { path: 'entity' }, filters: [{ path: 'AppType', operator: 'EQ', value1: 'IC' }, { path: 'Intent', operator: 'EQ', value1: 'Create' }]}">
+										<items>
+											<core:Item key="{ThirdPartySrvModel>entity}" text="{ThirdPartySrvModel>selling_erp_desc}"/>
+										</items>
+									</Select>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/QspmBuySaNo/@sap:label}' groupName='buyingSANo' name='QspmBuySaNo'
+								visibleInAdvancedArea='true'>
+								<fb:control>
+									<Input editable="{= ${objectView>/SellingErp} !== '' }" value='{objectView>/QspmBuySaNo}'
+										maxLength="{path:'/#SearchSA/QspmBuySaNo/@maxLength', formatter:'parseInt'}"/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem label='{/#SearchSA/SuppCode/@sap:label}' groupName='SupplierCode' name='SuppCode' mandatory="true"
+								visibleInAdvancedArea='true'>
+								<fb:control>
+									<Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/SuppCode}" valueHelpRequest="onValueHelpRequested"
+										showValueHelp="true" valueHelpOnly='true'/>
+								</fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/ShipToSite/@sap:label}' groupName='shipToSite' name='ShipToSiteCode'
+								visibleInAdvancedArea='true'>
+								<fb:control>
+									<Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/ShipToSite}" valueHelpRequest="onValueHelpRequested"
+										showValueHelp="true" valueHelpOnly='true'/></fb:control>
+							</fb:FilterGroupItem>
+							<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/BuyingMatnr/@sap:label}' groupName='BuyAdientMatnr' name='BuyAdientMatnr'
+								visibleInAdvancedArea='true'>
+								<fb:control>
+									<Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/BuyingMatnr}" valueHelpRequest="onValueHelpRequested"
+										showValueHelp="true" valueHelpOnly='true'/></fb:control>
+							</fb:FilterGroupItem>
+						</fb:filterGroupItems>
+					</fb:FilterBar>
+					<ScrollContainer height="100%" width="100%" vertical="true" focusable="true">
+						<t:Table enableColumnReordering="true" selectionBehavior="RowOnly" selectionMode="Single" rows="{path: 'oSearchSAModel>/'}"
+							visibleRowCount="10" rowSelectionChange="onSARowSelect" id="tabSearchSA" fixedColumnCount="3" enableCustomFilter="onTableFilter">
+							<t:columns>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/SellingErp/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>SellingErp}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/BuyingErp/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>BuyingErp}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/QspmSaNo/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>QspmSaNo}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/SpriceList/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>SpriceList}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/SiteCode/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>SiteCode}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/ShiptoCustCode/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>ShiptoCustCode}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/ShiptoCustName/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>ShiptoCustName}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/BilltoCode/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>BilltoCode}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/CreditTerm/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>CreditTerm}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/DaybookCode/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>DaybookCode}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/Taxable/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>Taxable}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/TaxClass/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>TaxClass}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/TaxUsage/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>TaxUsage}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/QspmBuySaNo/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>QspmBuySaNo}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/PurPriceListCode/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>PurPriceListCode}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/SuppCode/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>SuppCode}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/SuppName/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>SuppName}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/ShipToSiteCode/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>ShipToSiteCode}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/BilltoSiteCode/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>BilltoSiteCode}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/IncoTerms/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>IncoTerms}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/IncoTermsLoc/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>IncoTermsLoc}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/PurCreditTerm/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>PurCreditTerm}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/PurTaxable/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>PurTaxable}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/PurTaxClass/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>PurTaxClass}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/PurTaxUsage/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>PurTaxUsage}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/SaItemNo/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>SaItemNo}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/AdientMatnr/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>AdientMatnr}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/MatnrDesc/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>MatnrDesc}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/Uom/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>Uom}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/BuySaItemNo/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>BuySaItemNo}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/BuyAdientMatnr/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>BuyAdientMatnr}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/BuyMatnrDesc/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>BuyMatnrDesc}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/BuyUom/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>BuyUom}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/LineStatus/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>LineStatus}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/CurrentPrice/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>CurrentPrice}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/EffStartDate/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>EffStartDate}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/EffEndDate/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>EffEndDate}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="Contract Price Start" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>EffEndDate}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/SaleLTaxable/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>SaleLTaxable}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/SaleLTaxClass/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>SaleLTaxClass}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/SaleLTaxUsage/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>SaleLTaxUsage}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/PurLTaxable/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>PurLTaxable}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/PurLTaxClass/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>PurLTaxClass}"/>
+									</t:template>
+								</t:Column>
+								<t:Column width="10rem">
+									<Label text="{/#CurrentPriceSA/PurLTaxUsage/@sap:label}" wrapping="true"/>
+									<t:template>
+										<Text text="{oSearchSAModel>PurLTaxUsage}"/>
+									</t:template>
+								</t:Column>
+							</t:columns>
+						</t:Table>
+					</ScrollContainer>
+				</content>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

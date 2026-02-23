@@ -1,0 +1,709 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="./iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='ECC_CON_TRUST')/$value"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="ZUI5_TP_QAD_SPM_SRV" xml:lang="en" sap:schema-version="1">
+			<EntityType Name="Msg" sap:content-version="1">
+				<Key><PropertyRef Name="Type"/><PropertyRef Name="Number"/></Key><Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Message type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Id" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Message Class" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Number" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Message number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Message" Type="Edm.String" Nullable="false" MaxLength="220" sap:unicode="false" sap:label="Message text"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MessageV1" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Message Variable"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MessageV2" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Message Variable"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MessageV3" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Message Variable"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MessageV4" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Message Variable"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="RequestDetail" sap:content-version="1">
+				<Key><PropertyRef Name="QspmReqNo"/></Key><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Comments" Type="Edm.String" Nullable="false" MaxLength="1024" sap:unicode="false" sap:label="Comments" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Intent" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Intent" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AppType" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="App Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MsgType" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Msg Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LastUpdateOn" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Last Updated On" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Message" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Message" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ReqType" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request Type"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErpDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Selling ERP Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="StatusDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Status Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Request Type Indicator"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LastUpdateBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Last Updated By"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="RequestTypeDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Request Type Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Status" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreationDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Creation date" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreationTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Creation time" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Created By"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><NavigationProperty Name="OldSAItemPriceNav" Relationship="ZUI5_TP_QAD_SPM_SRV.OldSAItemPriceAsso" FromRole="FromRole_OldSAItemPriceAsso"
+					ToRole="ToRole_OldSAItemPriceAsso"/><NavigationProperty Name="OldSAItemMiscNav" Relationship="ZUI5_TP_QAD_SPM_SRV.OldSAItemMiscAsso" FromRole="FromRole_OldSAItemMiscAsso"
+					ToRole="ToRole_OldSAItemMiscAsso"/><NavigationProperty Name="OldSAItemMatnrNav" Relationship="ZUI5_TP_QAD_SPM_SRV.OldSAItemMatnrAsso" FromRole="FromRole_OldSAItemMatnrAsso"
+					ToRole="ToRole_OldSAItemMatnrAsso"/><NavigationProperty Name="OldSAHeaderNav" Relationship="ZUI5_TP_QAD_SPM_SRV.OldSAHeaderAsso" FromRole="FromRole_OldSAHeaderAsso"
+					ToRole="ToRole_OldSAHeaderAsso"/><NavigationProperty Name="RequestDetailToSANumNav" Relationship="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSANumAsso"
+					FromRole="FromRole_RequestDetailToSANumAsso" ToRole="ToRole_RequestDetailToSANumAsso"/><NavigationProperty Name="RequestDetailToSAItemMiscDetNav" Relationship="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSAItemMiscDetAsso"
+					FromRole="FromRole_RequestDetailToSAItemMiscDetAsso" ToRole="ToRole_RequestDetailToSAItemMiscDetAsso"/><NavigationProperty Name="RequestDetailToSAItemPricingNav" Relationship="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSAItemPricingAsso"
+					FromRole="FromRole_RequestDetailToSAItemPricingAsso" ToRole="ToRole_RequestDetailToSAItemPricingAsso"/><NavigationProperty Name="RequestDetailToSummaryNav" Relationship="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSummaryAsso"
+					FromRole="FromRole_RequestDetailToSummaryAsso" ToRole="ToRole_RequestDetailToSummaryAsso"/><NavigationProperty Name="RequestDetailToApprLogNav" Relationship="ZUI5_TP_QAD_SPM_SRV.RequestDetailToApprLogAsso"
+					FromRole="FromRole_RequestDetailToApprLogAsso" ToRole="ToRole_RequestDetailToApprLogAsso"/><NavigationProperty Name="RequestDetailToUsrNotifNav" Relationship="ZUI5_TP_QAD_SPM_SRV.RequestDetailToUserNotifAsso"
+					FromRole="FromRole_RequestDetailToUserNotifAsso" ToRole="ToRole_RequestDetailToUserNotifAsso"/><NavigationProperty Name="RequestDetailToAttachNav" Relationship="ZUI5_TP_QAD_SPM_SRV.RequestDetailToAttachmentAsso"
+					FromRole="FromRole_RequestDetailToAttachmentAsso" ToRole="ToRole_RequestDetailToAttachmentAsso"/><NavigationProperty Name="RequestDetailToMsgNav" Relationship="ZUI5_TP_QAD_SPM_SRV.RequestDetailToMsgAsso"
+					FromRole="FromRole_RequestDetailToMsgAsso" ToRole="ToRole_RequestDetailToMsgAsso"/><NavigationProperty Name="RequestDetailToSAItemNav" Relationship="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSAItemAsso"
+					FromRole="FromRole_RequestDetailToSAItemAsso" ToRole="ToRole_RequestDetailToSAItemAsso"/><NavigationProperty Name="RequestDetailToSAHeaderNav" Relationship="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSAHeaderAsso"
+					FromRole="FromRole_RequestDetailToSAHeaderAsso" ToRole="ToRole_RequestDetailToSAHeaderAsso"/></EntityType>
+			<EntityType Name="ApprLog" sap:content-version="1">
+				<Key><PropertyRef Name="ItemNo"/><PropertyRef Name="QspmReqNo"/></Key><Property Name="ApprDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approval Date" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Groupname" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Group Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ApprTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Approval Time" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ItemNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Item No" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SubHiername" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Approver Group"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AppType" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="App Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Hierarchy" Type="Edm.Byte" Nullable="false" sap:unicode="false" sap:label="Hierarchy" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SubHier" Type="Edm.Byte" Nullable="false" sap:unicode="false" sap:label="Sub Hierarchy" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Hierarchyname" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Hierarchy Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request status"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="GlobalId" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Requestor/Approver"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FullName" Type="Edm.String" Nullable="false" MaxLength="80" sap:unicode="false" sap:label="Full Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Department" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Department"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Email" Type="Edm.String" Nullable="false" MaxLength="241" sap:unicode="false" sap:label="E-Mail Address"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Comments" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Approver comment"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="UserNotification" sap:content-version="1">
+				<Key><PropertyRef Name="ItemNo"/><PropertyRef Name="QspmReqNo"/></Key><Property Name="ItemNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Item No" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="GlobalId" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FullName" Type="Edm.String" Nullable="false" MaxLength="80" sap:unicode="false" sap:label="Full Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Department" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Department"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Email" Type="Edm.String" Nullable="false" MaxLength="241" sap:unicode="false" sap:label="E-Mail Address"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AppType" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="App Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="Attachment" m:HasStream="true" sap:content-version="1">
+				<Key><PropertyRef Name="QspmReqNo"/><PropertyRef Name="AttachNo"/></Key><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AttachNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Attachment Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreationDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Creation date" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreationTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Creation time" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Requestor/Approver"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="128" sap:unicode="false" sap:label="Path/File name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FileCont" Type="Edm.Binary" Nullable="false" sap:unicode="false" sap:label="Content File" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FileExt" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="File Extension"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FileSize" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="File size" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="Summary" sap:content-version="1">
+				<Key><PropertyRef Name="QspmReqNo"/><PropertyRef Name="SaItemNo"/><PropertyRef Name="QspmSaNo"/><PropertyRef Name="TabType"/><PropertyRef Name="FieldName"/></Key><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SaItemNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Item No" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TabType" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Tab Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FieldName" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Field Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="OldValue" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Old Value" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="NewValue" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="New Value" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="SAHeader" sap:content-version="1">
+				<Key><PropertyRef Name="QspmReqNo"/></Key><Property Name="AdhocApprName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Adhoc Approver Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FboPoint" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="FOB Point" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AdhocApprover" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Adhoc Approver"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="NewPriceEffon" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="New Price Effective Upon Approval" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ReqType" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request Type"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustAddr" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Ship-To/Cus Addr"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Customer" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="QAD Customer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SiteCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Ship From Site"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustType" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="File Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SiteName" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Site Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Ship-To/Customer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShipVia" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Ship Via" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Ship-To/Customer Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BilltoCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Bill-To Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BilltoCodeName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Bill-To Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreditTerm" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Credit Term"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreditTermDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Credit Term Desc"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="DaybookCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label=" Daybook Set Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PriceListCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Price List Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Currency" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Taxable" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Taxable" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxUsage" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Usage" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxUsageDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Tax Usage Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxClass" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Class" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxClassDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Tax Class Desc"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SaRemark" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="SA Remark" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="IntNote" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Internal Notes"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="SearchUser" sap:content-version="1">
+				<Key><PropertyRef Name="GlobalId"/></Key><Property Name="GlobalId" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User Id" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="FullName" Type="Edm.String" Nullable="false" MaxLength="80" sap:unicode="false" sap:label="User Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="Email" Type="Edm.String" Nullable="false" MaxLength="242" sap:unicode="false" sap:label="E-Mail" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Title" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/></EntityType>
+			<EntityType Name="SearchSA" sap:content-version="1">
+				<Key><PropertyRef Name="SellingErp"/></Key><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SiteCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Ship From Site"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Ship-To/Customer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MsgType" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Msg Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Message" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Message" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Status" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PriceListCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Price List"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Currency" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreditTerm" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Credit Term"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CurrentPriceRpt" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Current price report flg"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><NavigationProperty Name="SACurrentPriceReportNav" Relationship="ZUI5_TP_QAD_SPM_SRV.SACurrentPriceReportAsso"
+					FromRole="FromRole_SACurrentPriceReportAsso" ToRole="ToRole_SACurrentPriceReportAsso"/><NavigationProperty Name="SearchSAtoSAPriceReportNav" Relationship="ZUI5_TP_QAD_SPM_SRV.SearchSAtoSAPriceReportAsso"
+					FromRole="FromRole_SearchSAtoSAPriceReportAsso" ToRole="ToRole_SearchSAtoSAPriceReportAsso"/><NavigationProperty Name="CheckSAClosedStatusNav" Relationship="ZUI5_TP_QAD_SPM_SRV.CheckSAClosedStatusNav"
+					FromRole="FromRole_CheckSAClosedStatusNav" ToRole="ToRole_CheckSAClosedStatusNav"/><NavigationProperty Name="SearchSAtoMsgNav" Relationship="ZUI5_TP_QAD_SPM_SRV.SearchSAtoMsgAsso" FromRole="FromRole_SearchSAtoMsgAsso"
+					ToRole="ToRole_SearchSAtoMsgAsso"/><NavigationProperty Name="SearchSAtoSAListNav" Relationship="ZUI5_TP_QAD_SPM_SRV.SearchSAtoSAListAsso"
+					FromRole="FromRole_SearchSAtoSAListAsso" ToRole="ToRole_SearchSAtoSAListAsso"/></EntityType>
+			<EntityType Name="SAList" sap:content-version="1">
+				<Key><PropertyRef Name="SellingErp"/><PropertyRef Name="QspmReqNo"/></Key><Property Name="UnderChange" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="UnderChange"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SiteCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Ship From Site"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SiteName" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Site Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Customer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Customer Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PriceListCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Price List Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreatedBy" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Requestor ID"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SAClosed" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="SA Closed" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Request Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="ValidateSANumber" sap:content-version="1">
+				<Key><PropertyRef Name="QspmSaNo"/><PropertyRef Name="SellingErp"/></Key><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Message" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Message" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ReqType" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request Type"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AppType" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="App Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="SearchCustomer" sap:content-version="1">
+				<Key><PropertyRef Name="SellingErp"/></Key><Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Currency" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Ship-To/Customer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Name" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustAddr" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Address"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustType" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="File Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Customer" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Customer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BilltoCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Bill-To Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BilltoCodeName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Bill-To Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShipVia" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Ship Via" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreditTerm" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Credit Term"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreditTermDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Credit Term Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="DaybookCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label=" Daybook Set Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Taxable" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Taxable" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxUsage" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Usage" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxUsageDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Tax Usage Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxClass" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Class Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxClassDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Tax Class Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="SAItem" sap:content-version="1">
+				<Key><PropertyRef Name="QspmReqNo"/></Key><Property Name="AdcusMatnrEx" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="Boolean Variables (X=true, space=false)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustMatnr" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Material"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ErrFlg" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="Boolean Variables (X=true, space=false)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ExistingItem" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="Boolean Variables (X=true, space=false)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ItemChanged" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="Boolean Variables (X=true, space=false)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SaItemNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="SA Line Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AdientMatnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Adient Material"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MatnrDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Material Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustPoNo" Type="Edm.String" Nullable="false" MaxLength="22" sap:unicode="false" sap:label="Customer PO Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustRef" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Customer Reference"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ModelYear" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Model Year" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Comments" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Comments" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustItem" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Display Customer Item"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustItemNbr" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Item ECO Nbr"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Uom" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Base Unit of Measure"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/></EntityType>
+			<EntityType Name="SAItemPricingDet" sap:content-version="1">
+				<Key><PropertyRef Name="QspmReqNo"/></Key><Property Name="CurrentPrice" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Current Price"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PriceList" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Price List Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustMatnr" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Material"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PriceListDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Price List Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ErrFlg" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="Boolean Variables (X=true, space=false)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Initial" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Initial(ZINI)" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ItemChanged" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Item Changed"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SpcremPricing" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="REM Price Change(ZSPC)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="EffStartDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Start Effective Date" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PricingRisk" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Pricing Risk(ZPRK)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="DeltaPrice" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Delta Price" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="IntentPricing" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Intentional Pricing(ZIPC)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="NonIntentPricing" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="UnintentionalPricing(ZUPC)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="EffEndDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="End Effective Date" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="NewPrice" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="New Price" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ChangePer" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Change Percentage"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SaItemNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="SA Line Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AdientMatnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Adient Material"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MatnrDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Material Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LtaCon" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="LTA Contract (ZLTA)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LtaNonCon" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="LTA Non Contract(ZNLA)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="DirectSupp" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Directed Supply (ZDSS)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Vave" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="VAVE (ZVAV)" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MatEcon" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Material Econ (ZMAT)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FxRate" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="FX Rate (ZFXR)" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PpAmort" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="PIECE PRICE Amort (ZPPA)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Etl" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Engineering (ZETL)" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Other" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Other (ZOTH)" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Tooling" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Tooling (ZTOO)" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="SAItemMiscDet" sap:content-version="1">
+				<Key><PropertyRef Name="QspmReqNo"/></Key><Property Name="ContractPrice" Type="Edm.Decimal" Precision="16" Scale="3" sap:unicode="false" sap:label="Contract Price"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustMatnr" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Material"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ErrFlg" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="Boolean Variables (X=true, space=false)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ItemChanged" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="Boolean Variables (X=true, space=false)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Shipto/Customer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Shipto/Customer Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Remark" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Line Comment" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SaItemNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="SA Line Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AdientMatnr" Type="Edm.String" MaxLength="18" sap:unicode="false" sap:label="Adient Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MatnrDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Material Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PriceList" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Price List Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PriceListDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Price List Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Taxable" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Taxable" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxUsage" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Usage" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxClass" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Class Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SalesAcc" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Sales Account"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SalesSubAcc" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Sales Sub Account"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CostCenter" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Cost Center"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LineStatus" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Line Status"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ErrorMsg" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Error Message"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="AddSAItem" sap:content-version="1">
+				<Key><PropertyRef Name="QspmReqNo"/></Key><Property Name="ErrFlg" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="Boolean Variables (X=true, space=false)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Initial" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Initial(ZINI)" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PricingRisk" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Pricing Risk(ZPRK)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SpcremPricing" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="REM Price Change(ZSPC)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="IntentPricing" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Intentional Pricing(ZIPC)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ItemChanged" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="Boolean Variables (X=true, space=false)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ReqType" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request Type"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="NonIntentPricing" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Unintentional Pricing(ZUPC)"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SaItemNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="SA Item number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Ship-To/Customer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Ship-To/Customer Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AdientMatnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Adient Material"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MatnrDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Material Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustPoNo" Type="Edm.String" Nullable="false" MaxLength="22" sap:unicode="false" sap:label="Customer PO Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustRef" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Customer Reference"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ModelYear" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Model Year" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustMatnr" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Material"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Comments" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Comments" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustItem" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Item"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustItemNbr" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Itm ECO nbr"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Uom" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Base Unit of Measure"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/><Property Name="CurrentPrice" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Current Price"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="DeltaPrice" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Delta Price" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="NewPrice" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="New Price" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ChangePer" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Chnage Percentage"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LtaCon" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="LTA Contract" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LtaNonCon" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="LTA Non Contract"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="DirectSupp" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Directed Supply"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Vave" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Variance by VAVE" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MatEcon" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Material Econ" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="FxRate" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Variance by FX Rate"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PpAmort" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Piece Price Amort" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Etl" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Variance by Engineer" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Tooling" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Variance by Tooling"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Other" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Variance by Other" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="EffStartDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Start Effective Date" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="EffEndDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="End Effective Date" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PriceList" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Price List Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PriceListDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Price List Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ContractPrice" Type="Edm.Decimal" Precision="16" Scale="3" sap:unicode="false" sap:label="Contract Price"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Taxable" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Taxable" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxUsage" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="TAX Usage" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxClass" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Class Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SalesAcc" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Sales Account"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SalesSubAcc" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Sales Sub Account"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CostCenter" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Cost Center"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LineStatus" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Line Status"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Remark" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Line Comment" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ErrorMsg" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Error Message"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><NavigationProperty Name="AddSAItemToSAHeaderNav" Relationship="ZUI5_TP_QAD_SPM_SRV.AddSAItemToSAHeaderAsso"
+					FromRole="FromRole_AddSAItemToSAHeaderAsso" ToRole="ToRole_AddSAItemToSAHeaderAsso"/><NavigationProperty Name="AddSAItemToSAItemNav" Relationship="ZUI5_TP_QAD_SPM_SRV.AddSAItemToSAItemAsso"
+					FromRole="FromRole_AddSAItemToSAItemAsso" ToRole="ToRole_AddSAItemToSAItemAsso"/><NavigationProperty Name="AddSAItemToSAItemMiscDetNav" Relationship="ZUI5_TP_QAD_SPM_SRV.AddSAItemToSAItemMiscDetAsso"
+					FromRole="FromRole_AddSAItemToSAItemMiscDetAsso" ToRole="ToRole_AddSAItemToSAItemMiscDetAsso"/><NavigationProperty Name="AddSAItemToSAItemPricingNav" Relationship="ZUI5_TP_QAD_SPM_SRV.AddSAItemToSAItemPricingAsso"
+					FromRole="FromRole_AddSAItemToSAItemPricingAsso" ToRole="ToRole_AddSAItemToSAItemPricingAsso"/><NavigationProperty Name="ExcelUploadNav" Relationship="ZUI5_TP_QAD_SPM_SRV.ExcelUploadAsso" FromRole="FromRole_ExcelUploadAsso"
+					ToRole="ToRole_ExcelUploadAsso"/></EntityType>
+			<EntityType Name="Hierarchy" sap:content-version="1">
+				<Key><PropertyRef Name="AppType"/></Key><Property Name="QspmReqNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Request Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Reset" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"
+					sap:label="Boolean Variables (X=true, space=false)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AppType" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="App Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request status"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ReqType" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request Type"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="DefaultAppr" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Deafult Approver"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Message" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Message" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AdhocApprover" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="Adhoc Approver"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MsgType" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Msg Type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><NavigationProperty Name="HierarchyToApprLogNav" Relationship="ZUI5_TP_QAD_SPM_SRV.HierarchyToApprLogAsso"
+					FromRole="FromRole_HierarchyToApprLogAsso" ToRole="ToRole_HierarchyToApprLogAsso"/></EntityType>
+			<EntityType Name="CustomerMatnrMap" sap:content-version="1">
+				<Key><PropertyRef Name="ShiptoCustCode"/><PropertyRef Name="SellingErp"/></Key><Property Name="ShiptoCustCode" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Ship-To/Customer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AdientMatnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Adient Material"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustMatnr" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Material"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Comments" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Comments" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustItem" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Display Customer Item"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustItemNbr" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Item ECO Nbr"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MatnrDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Material Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="SANumber" sap:content-version="1">
+				<Key><PropertyRef Name="SellingErp"/></Key><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SaItemNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="SA Item number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="CurrentPriceSA" sap:content-version="1">
+				<Key><PropertyRef Name="SellingErp"/></Key><Property Name="SellingErp" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Selling ERP"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="QspmSaNo" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="SA Number" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="PriceListCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Price List Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SiteCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Site Code" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Ship-To/Customer"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ShiptoCustName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Ship-To/Customer Name"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Currency" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CreditTerm" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Credit Term"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="BilltoCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="BillTo Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="DaybookCode" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label=" Daybook Set Code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Taxable" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Taxable" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxClass" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Class code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="TaxUsage" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Usage" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="SaItemNo" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="SA Item number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="AdientMatnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:unicode="false" sap:label="Adient Material"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MatnrDesc" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Material Description"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustPoNo" Type="Edm.String" Nullable="false" MaxLength="22" sap:unicode="false" sap:label="Customer PO Number"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CustItem" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Customer Item"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="Uom" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Base Unit of Measure"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="unit-of-measure"/><Property Name="CurrentPrice" Type="Edm.Decimal" Precision="17" Scale="5" sap:unicode="false" sap:label="Current Price"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="EffStartDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Start Effective Date" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="EffEndDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="End Effective Date" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ContractPrice" Type="Edm.Decimal" Precision="16" Scale="3" sap:unicode="false" sap:label="Contract Price"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LineTaxable" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Taxable" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LineTaxClass" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Class code"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LineTaxUsage" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Tax Usage"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="LineStatus" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request status"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="ZCOST_CENTRE_F4Type" sap:label="F4 search for QAD Cost Center" sap:content-version="1">
+				<Key><PropertyRef Name="Entity"/><PropertyRef Name="CostCentre"/></Key><Property Name="Entity" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Entity"/><Property Name="CostCentre" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Cost Centre"/><Property Name="Description" Type="Edm.String" MaxLength="100" sap:label="Description"/></EntityType>
+			<EntityType Name="ZQSPM_ERPLISTType" sap:label="F4 search for QAD Logical system" sap:content-version="1">
+				<Key><PropertyRef Name="entity"/></Key><Property Name="entity" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Selling ERP"/><Property Name="selling_erp_desc" Type="Edm.String" MaxLength="67" sap:display-format="UpperCase" sap:label="Selling ERP description"/><Property Name="qad_database" Type="Edm.String" MaxLength="20" sap:label="Database"/><Property Name="db_description" Type="Edm.String" MaxLength="50" sap:label="Description"/><Property Name="qad_bukrs" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/><Property Name="waers" Type="Edm.String" MaxLength="5" sap:label="Currency" sap:semantics="currency-code"/><NavigationProperty Name="toadmatnr" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_F914772AD8B57A3E6503E7F314DF44C9"
+					FromRole="FromRole_assoc_F914772AD8B57A3E6503E7F314DF44C9" ToRole="ToRole_assoc_F914772AD8B57A3E6503E7F314DF44C9"/><NavigationProperty Name="tocostcentre" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_36BA6C6D6210956BC34F0204F8CA99C3"
+					FromRole="FromRole_assoc_36BA6C6D6210956BC34F0204F8CA99C3" ToRole="ToRole_assoc_36BA6C6D6210956BC34F0204F8CA99C3"/><NavigationProperty Name="tocterm" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_A89375BEA783346755CD2D4646B63DBE"
+					FromRole="FromRole_assoc_A89375BEA783346755CD2D4646B63DBE" ToRole="ToRole_assoc_A89375BEA783346755CD2D4646B63DBE"/><NavigationProperty Name="tocustomer" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_DDCE3A8A460AFD117B7AE7228360038A"
+					FromRole="FromRole_assoc_DDCE3A8A460AFD117B7AE7228360038A" ToRole="ToRole_assoc_DDCE3A8A460AFD117B7AE7228360038A"/><NavigationProperty Name="todaybook" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_2E2302B01C6F85C1451D70FD5A427846"
+					FromRole="FromRole_assoc_2E2302B01C6F85C1451D70FD5A427846" ToRole="ToRole_assoc_2E2302B01C6F85C1451D70FD5A427846"/><NavigationProperty Name="toglaccount" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_30E17D1BB364F82899258BD1303CE4FE"
+					FromRole="FromRole_assoc_30E17D1BB364F82899258BD1303CE4FE" ToRole="ToRole_assoc_30E17D1BB364F82899258BD1303CE4FE"/><NavigationProperty Name="tosalesacc" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_B7774564D8915CFB62CD17BD176CB596"
+					FromRole="FromRole_assoc_B7774564D8915CFB62CD17BD176CB596" ToRole="ToRole_assoc_B7774564D8915CFB62CD17BD176CB596"/><NavigationProperty Name="tositecode" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_30950D0BBAF5E69E2189B5F7F3C47355"
+					FromRole="FromRole_assoc_30950D0BBAF5E69E2189B5F7F3C47355" ToRole="ToRole_assoc_30950D0BBAF5E69E2189B5F7F3C47355"/><NavigationProperty Name="tosubacc" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_3C5D976B3AD59F2166BBDFC1D1EB3B78"
+					FromRole="FromRole_assoc_3C5D976B3AD59F2166BBDFC1D1EB3B78" ToRole="ToRole_assoc_3C5D976B3AD59F2166BBDFC1D1EB3B78"/><NavigationProperty Name="tosupplier" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_B9F6C1A3B859F0FD69C9C4E6C1E0E1FC"
+					FromRole="FromRole_assoc_B9F6C1A3B859F0FD69C9C4E6C1E0E1FC" ToRole="ToRole_assoc_B9F6C1A3B859F0FD69C9C4E6C1E0E1FC"/><NavigationProperty Name="totaxclass" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_6404DB34752B9459F7D78EA6AC306C99"
+					FromRole="FromRole_assoc_6404DB34752B9459F7D78EA6AC306C99" ToRole="ToRole_assoc_6404DB34752B9459F7D78EA6AC306C99"/><NavigationProperty Name="totaxenv" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_C7909DA5CDC3FE362156CB74D90E6F96"
+					FromRole="FromRole_assoc_C7909DA5CDC3FE362156CB74D90E6F96" ToRole="ToRole_assoc_C7909DA5CDC3FE362156CB74D90E6F96"/><NavigationProperty Name="totaxusage" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_BCF951E46B2D5FF54316D69325C4738B"
+					FromRole="FromRole_assoc_BCF951E46B2D5FF54316D69325C4738B" ToRole="ToRole_assoc_BCF951E46B2D5FF54316D69325C4738B"/></EntityType>
+			<EntityType Name="ZTAXENV_F4Type" sap:label="F4 search for QAD Tax environment" sap:content-version="1">
+				<Key><PropertyRef Name="Entity"/><PropertyRef Name="TaxEnv"/></Key><Property Name="Entity" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Entity"/><Property Name="TaxEnv" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Tax Environment"/><Property Name="Description" Type="Edm.String" MaxLength="100" sap:label="Description"/></EntityType>
+			<EntityType Name="ZQSPM_SITE_FROMType" sap:label="F4 help for QAD site code" sap:content-version="1">
+				<Key><PropertyRef Name="Entity"/><PropertyRef Name="SiteCode"/></Key><Property Name="Entity" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Entity"/><Property Name="SiteCode" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Ship From Site"/><Property Name="Description" Type="Edm.String" MaxLength="100" sap:label="Description"/></EntityType>
+			<EntityType Name="ZQSPM_3P_RRCODE_PRTType" sap:label="3P Sales Price change Report by ReasonCd" sap:content-version="1">
+				<Key><PropertyRef Name="selling_erp"/><PropertyRef Name="qspm_req_no"/><PropertyRef Name="qspm_sa_no"/><PropertyRef Name="sa_item_no"/></Key><Property Name="selling_erp" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Selling ERP"/><Property Name="qspm_req_no" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Request Number"/><Property Name="qspm_sa_no" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="SA Number"/><Property Name="sa_item_no" Type="Edm.String" Nullable="false" MaxLength="3" sap:display-format="NonNegative" sap:label="SA Item number"/><Property Name="price_list" Type="Edm.String" MaxLength="8" sap:label="Price List Code"/><Property Name="ship_to_site_code" Type="Edm.String" MaxLength="8" sap:label="Ship to site code"/><Property Name="shipto_cust_code" Type="Edm.String" MaxLength="8" sap:label="Shipto/Customer Numb"/><Property Name="shipto_cust_name" Type="Edm.String" MaxLength="50" sap:label="Name"/><Property Name="WebsiteUrl" Type="Edm.String" MaxLength="48" sap:display-format="UpperCase"/><Property Name="req_type" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Request Type" sap:value-list="standard"/><Property Name="created_by" Type="Edm.String" MaxLength="12" sap:label="Requestor/Approver"/><Property Name="creation_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Creation date"/><Property Name="comp_Date" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:label="Request Completion Date"/><Property Name="currency" Type="Edm.String" MaxLength="5" sap:label="Currency" sap:semantics="currency-code"/><Property Name="credit_term" Type="Edm.String" MaxLength="8" sap:label="Credit Term"/><Property Name="adient_matnr" Type="Edm.String" MaxLength="18" sap:label="Adient Material Numb"/><Property Name="matnr_desc" Type="Edm.String" MaxLength="50" sap:label="Material Description"/><Property Name="cust_po_no" Type="Edm.String" MaxLength="22" sap:label="Customer PO Number"/><Property Name="cust_item" Type="Edm.String" MaxLength="30" sap:label="Customer Item"/><Property Name="uom" Type="Edm.String" MaxLength="3" sap:label="Base Unit of Measure" sap:semantics="unit-of-measure"/><Property Name="current_price" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Current Price"/><Property Name="delta_price" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Delta Price"/><Property Name="new_price" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="New Price"/><Property Name="change_per" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Chnage Percentage"/><Property Name="lta_con" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="LTA Contract"/><Property Name="lta_non_con" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="LTA Non Contract"/><Property Name="fx_rate" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Variance by FX Rate"/><Property Name="mat_econ" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Material Econ"/><Property Name="pp_amort" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Piece Price Amort"/><Property Name="other" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Variance by Other"/><Property Name="vave" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Variance by VAVE"/><Property Name="tooling" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Variance by Tooling"/><Property Name="etl" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Variance by Engineer"/><Property Name="direct_supp" Type="Edm.Decimal" Precision="17" Scale="5" sap:label="Directed Supply"/><Property Name="eff_start_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Start Effective Date"/><Property Name="eff_end_date" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="End Effective Date"/><Property Name="tax_class" Type="Edm.String" MaxLength="8" sap:label="Tax class code"/><Property Name="tax_usage" Type="Edm.String" MaxLength="8" sap:label="TAX Usage"/><Property Name="taxable" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Taxable"/><Property Name="line_status" Type="Edm.String" MaxLength="76" sap:label="Line Comment"/><NavigationProperty Name="to_req" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_4C3C65B736B5D41199C4FCA3C8B3E54D"
+					FromRole="FromRole_assoc_4C3C65B736B5D41199C4FCA3C8B3E54D" ToRole="ToRole_assoc_4C3C65B736B5D41199C4FCA3C8B3E54D"/><NavigationProperty Name="to_rqdesc" Relationship="ZUI5_TP_QAD_SPM_SRV.assoc_A48D3DB85C4AFA25E9FBE017F4CB3050"
+					FromRole="FromRole_assoc_A48D3DB85C4AFA25E9FBE017F4CB3050" ToRole="ToRole_assoc_A48D3DB85C4AFA25E9FBE017F4CB3050"/></EntityType>
+			<EntityType Name="ZQSPM_IC_SUPPLIERType" sap:label="F4 help for QAD SPM IC supplier" sap:content-version="1">
+				<Key><PropertyRef Name="entity"/><PropertyRef Name="qad_burks"/><PropertyRef Name="SuppCode"/></Key><Property Name="entity" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Selling ERP"/><Property Name="qad_burks" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/><Property Name="SuppCode" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Supplier Code"/><Property Name="SuppName" Type="Edm.String" MaxLength="35" sap:label="Supplier Name"/></EntityType>
+			<EntityType Name="ZQSPM_REQUESTTYPEType" sap:label="F4 qad spm request type" sap:content-version="1">
+				<Key><PropertyRef Name="Type"/><PropertyRef Name="ReqType"/></Key><Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="3" sap:display-format="UpperCase"/><Property Name="ReqType" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase"/><Property Name="RequestTypeDesc" Type="Edm.String" MaxLength="50" sap:display-format="UpperCase"/></EntityType>
+			<EntityType Name="ZQSPM_MATNRF4Type" sap:label="Adient matnr F4 for QAD company codes" sap:content-version="1">
+				<Key><PropertyRef Name="entity"/><PropertyRef Name="qad_bukrs"/><PropertyRef Name="matnr"/></Key><Property Name="entity" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Selling ERP"/><Property Name="qad_bukrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/><Property Name="matnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:display-format="UpperCase" sap:label="Material"/><Property Name="description" Type="Edm.String" MaxLength="40" sap:label="Description"/><Property Name="uom" Type="Edm.String" MaxLength="3" sap:label="Unit of Measure" sap:semantics="unit-of-measure"/></EntityType>
+			<EntityType Name="ZQSPM_APPR_LISTType" sap:label="Approver logs" sap:content-version="1">
+				<Key><PropertyRef Name="qspm_req_no"/></Key><Property Name="qspm_req_no" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Request Number"/><Property Name="groupname" Type="Edm.String" MaxLength="25" sap:label="Group Name"/><Property Name="hierarchy" Type="Edm.Byte" sap:label="Hierarchy"/><Property Name="hierarchyname" Type="Edm.String" MaxLength="30" sap:label="Hierarchy Name"/><Property Name="sub_hiername" Type="Edm.String" MaxLength="30" sap:label="Sub Hierarchy Name"/><Property Name="sub_hier" Type="Edm.Byte" sap:label="Sub Hierarchy"/><Property Name="status" Type="Edm.String" MaxLength="10" sap:label="Request status"/><Property Name="appr_id" Type="Edm.String" MaxLength="96" sap:display-format="UpperCase"/><Property Name="timestamp" Type="Edm.DateTimeOffset" Precision="0" sap:label="Time Stamp"/><Property Name="comments" Type="Edm.String" MaxLength="50" sap:label="Approver comment"/></EntityType>
+			<EntityType Name="ZSUBACCOUNT_F4Type" sap:label="F4 search for QAD Subaccount" sap:content-version="1">
+				<Key><PropertyRef Name="Entity"/><PropertyRef Name="Subaccount"/></Key><Property Name="Entity" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Entity"/><Property Name="Subaccount" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Sub Account"/><Property Name="Description" Type="Edm.String" MaxLength="100" sap:label="Description"/></EntityType>
+			<EntityType Name="ZQSPM_SALESACCOUNTType" sap:label="F4 help for QAD SPM Sales Account" sap:content-version="1">
+				<Key><PropertyRef Name="entity"/><PropertyRef Name="AppType"/><PropertyRef Name="SalesAcc"/></Key><Property Name="entity" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="ERP"/><Property Name="AppType" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="App Type"/><Property Name="SalesAcc" Type="Edm.String" Nullable="false" MaxLength="8" sap:label="Sales Account"/><Property Name="SalesAccDesc" Type="Edm.String" MaxLength="50" sap:label="Description"/></EntityType>
+			<EntityType Name="ZQSPM_SHIPTO_CUSTOMERType" sap:label="F4 qad customer/ship-to" sap:content-version="1">
+				<Key><PropertyRef Name="Entity"/><PropertyRef Name="Customer"/></Key><Property Name="Entity" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Entity"/><Property Name="Customer" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Ship-To/Customer"/><Property Name="Description" Type="Edm.String" MaxLength="100" sap:label="Description"/><Property Name="Category" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:label="Type"/></EntityType>
+			<EntityType Name="ZTAXUSAGE_F4Type" sap:label="F4 search for QAD Tax usage" sap:content-version="1">
+				<Key><PropertyRef Name="Entity"/><PropertyRef Name="Taxusage"/></Key><Property Name="Entity" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Entity"/><Property Name="Taxusage" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Tax Usage"/><Property Name="Description" Type="Edm.String" MaxLength="100" sap:label="Description"/></EntityType>
+			<EntityType Name="ZTAXCLASS_F4Type" sap:label="F4 search for QAD Tax Class" sap:content-version="1">
+				<Key><PropertyRef Name="Entity"/><PropertyRef Name="TaxClass"/></Key><Property Name="Entity" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Entity"/><Property Name="TaxClass" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Tax Class"/><Property Name="Description" Type="Edm.String" MaxLength="100" sap:label="Description"/></EntityType>
+			<EntityType Name="ZGL_ACCOUNT_F4Type" sap:label="F4 search for QAD GL account" sap:content-version="1">
+				<Key><PropertyRef Name="Entity"/><PropertyRef Name="GlAccount"/></Key><Property Name="Entity" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Entity"/><Property Name="GlAccount" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="GL Account"/><Property Name="Description" Type="Edm.String" MaxLength="100" sap:label="Description"/></EntityType>
+			<EntityType Name="ZCURRENCY_F4Type" sap:label="F4 search for currency" sap:content-version="1">
+				<Key><PropertyRef Name="Currency"/></Key><Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="132" sap:label="Currency"/><Property Name="CurrDesc" Type="Edm.String" MaxLength="40" sap:label="Description"/></EntityType>
+			<EntityType Name="ZQSPM_CREDITTERMType" sap:label="f4 help for QAD credit term code" sap:content-version="1">
+				<Key><PropertyRef Name="Entity"/><PropertyRef Name="CreditTerm"/></Key><Property Name="Entity" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Entity"/><Property Name="CreditTerm" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Credit Term"/><Property Name="Description" Type="Edm.String" MaxLength="100" sap:label="Description"/></EntityType>
+			<EntityType Name="ZQSPM_RCODEType" sap:label="F4 help for reason code" sap:content-version="1">
+				<Key><PropertyRef Name="FieldName"/></Key><Property Name="FieldName" Type="Edm.String" Nullable="false" MaxLength="40" sap:display-format="UpperCase" sap:label="*"/><Property Name="Description" Type="Edm.String" MaxLength="128" sap:label="Text"/></EntityType>
+			<EntityType Name="ZQSPM_DAYBOOKType" sap:label="f4 help for QAD daybook code" sap:content-version="1">
+				<Key><PropertyRef Name="Entity"/><PropertyRef Name="DaybookCode"/></Key><Property Name="Entity" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Entity"/><Property Name="DaybookCode" Type="Edm.String" Nullable="false" MaxLength="30" sap:label="Daybook Set Code"/><Property Name="Description" Type="Edm.String" MaxLength="100" sap:label="Description"/></EntityType>
+			<Association Name="assoc_4C3C65B736B5D41199C4FCA3C8B3E54D" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_3P_RRCODE_PRTType" Multiplicity="1" Role="FromRole_assoc_4C3C65B736B5D41199C4FCA3C8B3E54D"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_APPR_LISTType" Multiplicity="0..1" Role="ToRole_assoc_4C3C65B736B5D41199C4FCA3C8B3E54D"/></Association>
+			<Association Name="assoc_A48D3DB85C4AFA25E9FBE017F4CB3050" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_3P_RRCODE_PRTType" Multiplicity="1" Role="FromRole_assoc_A48D3DB85C4AFA25E9FBE017F4CB3050"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_REQUESTTYPEType" Multiplicity="0..1" Role="ToRole_assoc_A48D3DB85C4AFA25E9FBE017F4CB3050"/></Association>
+			<Association Name="AddSAItemToSAItemAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.AddSAItem" Multiplicity="1" Role="FromRole_AddSAItemToSAItemAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAItem" Multiplicity="*" Role="ToRole_AddSAItemToSAItemAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_AddSAItemToSAItemAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_AddSAItemToSAItemAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="AddSAItemToSAItemMiscDetAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.AddSAItem" Multiplicity="1" Role="FromRole_AddSAItemToSAItemMiscDetAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAItemMiscDet" Multiplicity="*" Role="ToRole_AddSAItemToSAItemMiscDetAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_AddSAItemToSAItemMiscDetAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_AddSAItemToSAItemMiscDetAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="AddSAItemToSAItemPricingAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.AddSAItem" Multiplicity="1" Role="FromRole_AddSAItemToSAItemPricingAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAItemPricingDet" Multiplicity="*" Role="ToRole_AddSAItemToSAItemPricingAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_AddSAItemToSAItemPricingAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_AddSAItemToSAItemPricingAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="ExcelUploadAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.AddSAItem" Multiplicity="1" Role="FromRole_ExcelUploadAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.AddSAItem" Multiplicity="*" Role="ToRole_ExcelUploadAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_ExcelUploadAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_ExcelUploadAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="AddSAItemToSAHeaderAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.AddSAItem" Multiplicity="1" Role="FromRole_AddSAItemToSAHeaderAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAHeader" Multiplicity="1" Role="ToRole_AddSAItemToSAHeaderAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_AddSAItemToSAHeaderAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_AddSAItemToSAHeaderAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="HierarchyToApprLogAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.Hierarchy" Multiplicity="1" Role="FromRole_HierarchyToApprLogAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.ApprLog" Multiplicity="*" Role="ToRole_HierarchyToApprLogAsso"/></Association>
+			<Association Name="SearchSAtoSAListAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.SearchSA" Multiplicity="1" Role="FromRole_SearchSAtoSAListAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAList" Multiplicity="*" Role="ToRole_SearchSAtoSAListAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_SearchSAtoSAListAsso"><PropertyRef Name="SellingErp"/></Principal>
+					<Dependent Role="ToRole_SearchSAtoSAListAsso"><PropertyRef Name="SellingErp"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="SearchSAtoMsgAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.SearchSA" Multiplicity="1" Role="FromRole_SearchSAtoMsgAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.Msg" Multiplicity="*" Role="ToRole_SearchSAtoMsgAsso"/></Association>
+			<Association Name="CheckSAClosedStatusNav" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.SearchSA" Multiplicity="1" Role="FromRole_CheckSAClosedStatusNav"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAList" Multiplicity="*" Role="ToRole_CheckSAClosedStatusNav"/></Association>
+			<Association Name="SearchSAtoSAPriceReportAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.SearchSA" Multiplicity="1" Role="FromRole_SearchSAtoSAPriceReportAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.CurrentPriceSA" Multiplicity="*" Role="ToRole_SearchSAtoSAPriceReportAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_SearchSAtoSAPriceReportAsso"><PropertyRef Name="SellingErp"/></Principal>
+					<Dependent Role="ToRole_SearchSAtoSAPriceReportAsso"><PropertyRef Name="SellingErp"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="SACurrentPriceReportAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.SearchSA" Multiplicity="1" Role="FromRole_SACurrentPriceReportAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.CurrentPriceSA" Multiplicity="*" Role="ToRole_SACurrentPriceReportAsso"/></Association>
+			<Association Name="RequestDetailToSAHeaderAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_RequestDetailToSAHeaderAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAHeader" Multiplicity="1" Role="ToRole_RequestDetailToSAHeaderAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_RequestDetailToSAHeaderAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_RequestDetailToSAHeaderAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="RequestDetailToSAItemAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_RequestDetailToSAItemAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAItem" Multiplicity="*" Role="ToRole_RequestDetailToSAItemAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_RequestDetailToSAItemAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_RequestDetailToSAItemAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="RequestDetailToAttachmentAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_RequestDetailToAttachmentAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.Attachment" Multiplicity="*" Role="ToRole_RequestDetailToAttachmentAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_RequestDetailToAttachmentAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_RequestDetailToAttachmentAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="RequestDetailToUserNotifAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_RequestDetailToUserNotifAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.UserNotification" Multiplicity="*" Role="ToRole_RequestDetailToUserNotifAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_RequestDetailToUserNotifAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_RequestDetailToUserNotifAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="RequestDetailToSummaryAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_RequestDetailToSummaryAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.Summary" Multiplicity="*" Role="ToRole_RequestDetailToSummaryAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_RequestDetailToSummaryAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_RequestDetailToSummaryAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="RequestDetailToMsgAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_RequestDetailToMsgAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.Msg" Multiplicity="*" Role="ToRole_RequestDetailToMsgAsso"/></Association>
+			<Association Name="RequestDetailToApprLogAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_RequestDetailToApprLogAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.ApprLog" Multiplicity="*" Role="ToRole_RequestDetailToApprLogAsso"/></Association>
+			<Association Name="RequestDetailToSAItemPricingAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_RequestDetailToSAItemPricingAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAItemPricingDet" Multiplicity="*" Role="ToRole_RequestDetailToSAItemPricingAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_RequestDetailToSAItemPricingAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_RequestDetailToSAItemPricingAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="RequestDetailToSAItemMiscDetAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_RequestDetailToSAItemMiscDetAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAItemMiscDet" Multiplicity="*" Role="ToRole_RequestDetailToSAItemMiscDetAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_RequestDetailToSAItemMiscDetAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_RequestDetailToSAItemMiscDetAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="RequestDetailToSANumAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_RequestDetailToSANumAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SANumber" Multiplicity="*" Role="ToRole_RequestDetailToSANumAsso"/></Association>
+			<Association Name="OldSAHeaderAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_OldSAHeaderAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAHeader" Multiplicity="1" Role="ToRole_OldSAHeaderAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_OldSAHeaderAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_OldSAHeaderAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="OldSAItemMatnrAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_OldSAItemMatnrAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAItem" Multiplicity="*" Role="ToRole_OldSAItemMatnrAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_OldSAItemMatnrAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_OldSAItemMatnrAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="OldSAItemMiscAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_OldSAItemMiscAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAItemMiscDet" Multiplicity="*" Role="ToRole_OldSAItemMiscAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_OldSAItemMiscAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_OldSAItemMiscAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="OldSAItemPriceAsso" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.RequestDetail" Multiplicity="1" Role="FromRole_OldSAItemPriceAsso"/><End Type="ZUI5_TP_QAD_SPM_SRV.SAItemPricingDet" Multiplicity="*" Role="ToRole_OldSAItemPriceAsso"/>
+				<ReferentialConstraint>
+					<Principal Role="FromRole_OldSAItemPriceAsso"><PropertyRef Name="QspmReqNo"/></Principal>
+					<Dependent Role="ToRole_OldSAItemPriceAsso"><PropertyRef Name="QspmReqNo"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<Association Name="assoc_F914772AD8B57A3E6503E7F314DF44C9" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_F914772AD8B57A3E6503E7F314DF44C9"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_MATNRF4Type" Multiplicity="*" Role="ToRole_assoc_F914772AD8B57A3E6503E7F314DF44C9"/></Association>
+			<Association Name="assoc_36BA6C6D6210956BC34F0204F8CA99C3" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_36BA6C6D6210956BC34F0204F8CA99C3"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZCOST_CENTRE_F4Type" Multiplicity="*" Role="ToRole_assoc_36BA6C6D6210956BC34F0204F8CA99C3"/></Association>
+			<Association Name="assoc_A89375BEA783346755CD2D4646B63DBE" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_A89375BEA783346755CD2D4646B63DBE"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_CREDITTERMType" Multiplicity="*" Role="ToRole_assoc_A89375BEA783346755CD2D4646B63DBE"/></Association>
+			<Association Name="assoc_DDCE3A8A460AFD117B7AE7228360038A" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_DDCE3A8A460AFD117B7AE7228360038A"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_SHIPTO_CUSTOMERType" Multiplicity="*" Role="ToRole_assoc_DDCE3A8A460AFD117B7AE7228360038A"/></Association>
+			<Association Name="assoc_2E2302B01C6F85C1451D70FD5A427846" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_2E2302B01C6F85C1451D70FD5A427846"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_DAYBOOKType" Multiplicity="*" Role="ToRole_assoc_2E2302B01C6F85C1451D70FD5A427846"/></Association>
+			<Association Name="assoc_30E17D1BB364F82899258BD1303CE4FE" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_30E17D1BB364F82899258BD1303CE4FE"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZGL_ACCOUNT_F4Type" Multiplicity="*" Role="ToRole_assoc_30E17D1BB364F82899258BD1303CE4FE"/></Association>
+			<Association Name="assoc_B7774564D8915CFB62CD17BD176CB596" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_B7774564D8915CFB62CD17BD176CB596"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_SALESACCOUNTType" Multiplicity="*" Role="ToRole_assoc_B7774564D8915CFB62CD17BD176CB596"/></Association>
+			<Association Name="assoc_30950D0BBAF5E69E2189B5F7F3C47355" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_30950D0BBAF5E69E2189B5F7F3C47355"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_SITE_FROMType" Multiplicity="*" Role="ToRole_assoc_30950D0BBAF5E69E2189B5F7F3C47355"/></Association>
+			<Association Name="assoc_3C5D976B3AD59F2166BBDFC1D1EB3B78" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_3C5D976B3AD59F2166BBDFC1D1EB3B78"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZSUBACCOUNT_F4Type" Multiplicity="*" Role="ToRole_assoc_3C5D976B3AD59F2166BBDFC1D1EB3B78"/></Association>
+			<Association Name="assoc_B9F6C1A3B859F0FD69C9C4E6C1E0E1FC" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_B9F6C1A3B859F0FD69C9C4E6C1E0E1FC"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_IC_SUPPLIERType" Multiplicity="*" Role="ToRole_assoc_B9F6C1A3B859F0FD69C9C4E6C1E0E1FC"/></Association>
+			<Association Name="assoc_6404DB34752B9459F7D78EA6AC306C99" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_6404DB34752B9459F7D78EA6AC306C99"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZTAXCLASS_F4Type" Multiplicity="*" Role="ToRole_assoc_6404DB34752B9459F7D78EA6AC306C99"/></Association>
+			<Association Name="assoc_C7909DA5CDC3FE362156CB74D90E6F96" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_C7909DA5CDC3FE362156CB74D90E6F96"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZTAXENV_F4Type" Multiplicity="*" Role="ToRole_assoc_C7909DA5CDC3FE362156CB74D90E6F96"/></Association>
+			<Association Name="assoc_BCF951E46B2D5FF54316D69325C4738B" sap:content-version="1"><End Type="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" Multiplicity="1" Role="FromRole_assoc_BCF951E46B2D5FF54316D69325C4738B"/><End Type="ZUI5_TP_QAD_SPM_SRV.ZTAXUSAGE_F4Type" Multiplicity="*" Role="ToRole_assoc_BCF951E46B2D5FF54316D69325C4738B"/></Association>
+			<EntityContainer Name="ZUI5_TP_QAD_SPM_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="ZCOST_CENTRE_F4" EntityType="ZUI5_TP_QAD_SPM_SRV.ZCOST_CENTRE_F4Type" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZQSPM_ERPLIST" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_ERPLISTType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZTAXENV_F4" EntityType="ZUI5_TP_QAD_SPM_SRV.ZTAXENV_F4Type" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZQSPM_SITE_FROM" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_SITE_FROMType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZQSPM_3P_RRCODE_PRT" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_3P_RRCODE_PRTType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZQSPM_IC_SUPPLIER" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_IC_SUPPLIERType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZQSPM_REQUESTTYPE" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_REQUESTTYPEType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/><EntitySet Name="ZQSPM_MATNRF4" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_MATNRF4Type" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZQSPM_APPR_LIST" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_APPR_LISTType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZSUBACCOUNT_F4" EntityType="ZUI5_TP_QAD_SPM_SRV.ZSUBACCOUNT_F4Type" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZQSPM_SALESACCOUNT" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_SALESACCOUNTType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZQSPM_SHIPTO_CUSTOMER" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_SHIPTO_CUSTOMERType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZTAXUSAGE_F4" EntityType="ZUI5_TP_QAD_SPM_SRV.ZTAXUSAGE_F4Type" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZTAXCLASS_F4" EntityType="ZUI5_TP_QAD_SPM_SRV.ZTAXCLASS_F4Type" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZGL_ACCOUNT_F4" EntityType="ZUI5_TP_QAD_SPM_SRV.ZGL_ACCOUNT_F4Type" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZCURRENCY_F4" EntityType="ZUI5_TP_QAD_SPM_SRV.ZCURRENCY_F4Type" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZQSPM_CREDITTERM" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_CREDITTERMType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZQSPM_RCODE" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_RCODEType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/><EntitySet Name="ZQSPM_DAYBOOK" EntityType="ZUI5_TP_QAD_SPM_SRV.ZQSPM_DAYBOOKType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="MsgSet" EntityType="ZUI5_TP_QAD_SPM_SRV.Msg" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="RequestDetailSet" EntityType="ZUI5_TP_QAD_SPM_SRV.RequestDetail" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/><EntitySet Name="ApprLogSet" EntityType="ZUI5_TP_QAD_SPM_SRV.ApprLog" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="UserNotificationSet" EntityType="ZUI5_TP_QAD_SPM_SRV.UserNotification" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/><EntitySet Name="AttachmentSet" EntityType="ZUI5_TP_QAD_SPM_SRV.Attachment" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/><EntitySet Name="SummarySet" EntityType="ZUI5_TP_QAD_SPM_SRV.Summary" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="SAHeaderSet" EntityType="ZUI5_TP_QAD_SPM_SRV.SAHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="SearchUserSet" EntityType="ZUI5_TP_QAD_SPM_SRV.SearchUser" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="SearchSASet" EntityType="ZUI5_TP_QAD_SPM_SRV.SearchSA" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="SAListSet" EntityType="ZUI5_TP_QAD_SPM_SRV.SAList" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="ValidateSANumberSet" EntityType="ZUI5_TP_QAD_SPM_SRV.ValidateSANumber" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="SearchCustomerSet" EntityType="ZUI5_TP_QAD_SPM_SRV.SearchCustomer" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="SAItemSet" EntityType="ZUI5_TP_QAD_SPM_SRV.SAItem" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="SAItemPricingDetSet" EntityType="ZUI5_TP_QAD_SPM_SRV.SAItemPricingDet" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/><EntitySet Name="SAItemMiscDetSet" EntityType="ZUI5_TP_QAD_SPM_SRV.SAItemMiscDet" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:content-version="1"/><EntitySet Name="AddSAItemSet" EntityType="ZUI5_TP_QAD_SPM_SRV.AddSAItem" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:content-version="1"/><EntitySet Name="HierarchySet" EntityType="ZUI5_TP_QAD_SPM_SRV.Hierarchy" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="CustomerMatnrMapSet" EntityType="ZUI5_TP_QAD_SPM_SRV.CustomerMatnrMap" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="SANumberSet" EntityType="ZUI5_TP_QAD_SPM_SRV.SANumber" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="CurrentPriceSASet" EntityType="ZUI5_TP_QAD_SPM_SRV.CurrentPriceSA" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+				<AssociationSet Name="AddSAItemToSAItemMiscDetAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.AddSAItemToSAItemMiscDetAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="AddSAItemSet" Role="FromRole_AddSAItemToSAItemMiscDetAsso"/><End EntitySet="SAItemMiscDetSet" Role="ToRole_AddSAItemToSAItemMiscDetAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_4C3C65B736B5D41199C4FCA3C8B3E54D" Association="ZUI5_TP_QAD_SPM_SRV.assoc_4C3C65B736B5D41199C4FCA3C8B3E54D"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_3P_RRCODE_PRT" Role="FromRole_assoc_4C3C65B736B5D41199C4FCA3C8B3E54D"/><End EntitySet="ZQSPM_APPR_LIST" Role="ToRole_assoc_4C3C65B736B5D41199C4FCA3C8B3E54D"/></AssociationSet>
+				<AssociationSet Name="AddSAItemToSAHeaderAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.AddSAItemToSAHeaderAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="AddSAItemSet" Role="FromRole_AddSAItemToSAHeaderAsso"/><End EntitySet="SAHeaderSet" Role="ToRole_AddSAItemToSAHeaderAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_36BA6C6D6210956BC34F0204F8CA99C3" Association="ZUI5_TP_QAD_SPM_SRV.assoc_36BA6C6D6210956BC34F0204F8CA99C3"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_36BA6C6D6210956BC34F0204F8CA99C3"/><End EntitySet="ZCOST_CENTRE_F4" Role="ToRole_assoc_36BA6C6D6210956BC34F0204F8CA99C3"/></AssociationSet>
+				<AssociationSet Name="RequestDetailToSAItemPricingAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSAItemPricingAsso"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_RequestDetailToSAItemPricingAsso"/><End EntitySet="SAItemPricingDetSet" Role="ToRole_RequestDetailToSAItemPricingAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_BCF951E46B2D5FF54316D69325C4738B" Association="ZUI5_TP_QAD_SPM_SRV.assoc_BCF951E46B2D5FF54316D69325C4738B"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_BCF951E46B2D5FF54316D69325C4738B"/><End EntitySet="ZTAXUSAGE_F4" Role="ToRole_assoc_BCF951E46B2D5FF54316D69325C4738B"/></AssociationSet>
+				<AssociationSet Name="RequestDetailToAttachmentAsso_AssocSet" Association="ZUI5_TP_QAD_SPM_SRV.RequestDetailToAttachmentAsso"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_RequestDetailToAttachmentAsso"/><End EntitySet="AttachmentSet" Role="ToRole_RequestDetailToAttachmentAsso"/></AssociationSet>
+				<AssociationSet Name="SACurrentPriceReportAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.SACurrentPriceReportAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="SearchSASet" Role="FromRole_SACurrentPriceReportAsso"/><End EntitySet="CurrentPriceSASet" Role="ToRole_SACurrentPriceReportAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_2E2302B01C6F85C1451D70FD5A427846" Association="ZUI5_TP_QAD_SPM_SRV.assoc_2E2302B01C6F85C1451D70FD5A427846"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_2E2302B01C6F85C1451D70FD5A427846"/><End EntitySet="ZQSPM_DAYBOOK" Role="ToRole_assoc_2E2302B01C6F85C1451D70FD5A427846"/></AssociationSet>
+				<AssociationSet Name="OldSAItemPriceAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.OldSAItemPriceAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_OldSAItemPriceAsso"/><End EntitySet="SAItemPricingDetSet" Role="ToRole_OldSAItemPriceAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_A89375BEA783346755CD2D4646B63DBE" Association="ZUI5_TP_QAD_SPM_SRV.assoc_A89375BEA783346755CD2D4646B63DBE"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_A89375BEA783346755CD2D4646B63DBE"/><End EntitySet="ZQSPM_CREDITTERM" Role="ToRole_assoc_A89375BEA783346755CD2D4646B63DBE"/></AssociationSet>
+				<AssociationSet Name="SearchSAtoSAListAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.SearchSAtoSAListAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="SearchSASet" Role="FromRole_SearchSAtoSAListAsso"/><End EntitySet="SAListSet" Role="ToRole_SearchSAtoSAListAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_C7909DA5CDC3FE362156CB74D90E6F96" Association="ZUI5_TP_QAD_SPM_SRV.assoc_C7909DA5CDC3FE362156CB74D90E6F96"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_C7909DA5CDC3FE362156CB74D90E6F96"/><End EntitySet="ZTAXENV_F4" Role="ToRole_assoc_C7909DA5CDC3FE362156CB74D90E6F96"/></AssociationSet>
+				<AssociationSet Name="OldSAItemMiscAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.OldSAItemMiscAsso" sap:creatable="false" sap:updatable="false"
+					sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_OldSAItemMiscAsso"/><End EntitySet="SAItemMiscDetSet" Role="ToRole_OldSAItemMiscAsso"/></AssociationSet>
+				<AssociationSet Name="RequestDetailToUserNotifAsso_AssocSet" Association="ZUI5_TP_QAD_SPM_SRV.RequestDetailToUserNotifAsso"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_RequestDetailToUserNotifAsso"/><End EntitySet="UserNotificationSet" Role="ToRole_RequestDetailToUserNotifAsso"/></AssociationSet>
+				<AssociationSet Name="RequestDetailToApprLogAsso_AssocSet" Association="ZUI5_TP_QAD_SPM_SRV.RequestDetailToApprLogAsso"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_RequestDetailToApprLogAsso"/><End EntitySet="ApprLogSet" Role="ToRole_RequestDetailToApprLogAsso"/></AssociationSet>
+				<AssociationSet Name="RequestDetailToMsgAsso_AssocSet" Association="ZUI5_TP_QAD_SPM_SRV.RequestDetailToMsgAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_RequestDetailToMsgAsso"/><End EntitySet="MsgSet" Role="ToRole_RequestDetailToMsgAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_A48D3DB85C4AFA25E9FBE017F4CB3050" Association="ZUI5_TP_QAD_SPM_SRV.assoc_A48D3DB85C4AFA25E9FBE017F4CB3050"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_3P_RRCODE_PRT" Role="FromRole_assoc_A48D3DB85C4AFA25E9FBE017F4CB3050"/><End EntitySet="ZQSPM_REQUESTTYPE" Role="ToRole_assoc_A48D3DB85C4AFA25E9FBE017F4CB3050"/></AssociationSet>
+				<AssociationSet Name="CheckSAClosedStatusNavSet" Association="ZUI5_TP_QAD_SPM_SRV.CheckSAClosedStatusNav" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="SearchSASet" Role="FromRole_CheckSAClosedStatusNav"/><End EntitySet="SAListSet" Role="ToRole_CheckSAClosedStatusNav"/></AssociationSet>
+				<AssociationSet Name="RequestDetailToSAItemAsso_AssocSet" Association="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSAItemAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_RequestDetailToSAItemAsso"/><End EntitySet="SAItemSet" Role="ToRole_RequestDetailToSAItemAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_3C5D976B3AD59F2166BBDFC1D1EB3B78" Association="ZUI5_TP_QAD_SPM_SRV.assoc_3C5D976B3AD59F2166BBDFC1D1EB3B78"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_3C5D976B3AD59F2166BBDFC1D1EB3B78"/><End EntitySet="ZSUBACCOUNT_F4" Role="ToRole_assoc_3C5D976B3AD59F2166BBDFC1D1EB3B78"/></AssociationSet>
+				<AssociationSet Name="ExcelUploadAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.ExcelUploadAsso" sap:creatable="false" sap:updatable="false"
+					sap:deletable="false" sap:content-version="1"><End EntitySet="AddSAItemSet" Role="FromRole_ExcelUploadAsso"/><End EntitySet="AddSAItemSet" Role="ToRole_ExcelUploadAsso"/></AssociationSet>
+				<AssociationSet Name="OldSAHeaderAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.OldSAHeaderAsso" sap:creatable="false" sap:updatable="false"
+					sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_OldSAHeaderAsso"/><End EntitySet="SAHeaderSet" Role="ToRole_OldSAHeaderAsso"/></AssociationSet>
+				<AssociationSet Name="RequestDetailToSANumAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSANumAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_RequestDetailToSANumAsso"/><End EntitySet="SANumberSet" Role="ToRole_RequestDetailToSANumAsso"/></AssociationSet>
+				<AssociationSet Name="SearchSAtoSAPriceReportAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.SearchSAtoSAPriceReportAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="SearchSASet" Role="FromRole_SearchSAtoSAPriceReportAsso"/><End EntitySet="CurrentPriceSASet" Role="ToRole_SearchSAtoSAPriceReportAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_F914772AD8B57A3E6503E7F314DF44C9" Association="ZUI5_TP_QAD_SPM_SRV.assoc_F914772AD8B57A3E6503E7F314DF44C9"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_F914772AD8B57A3E6503E7F314DF44C9"/><End EntitySet="ZQSPM_MATNRF4" Role="ToRole_assoc_F914772AD8B57A3E6503E7F314DF44C9"/></AssociationSet>
+				<AssociationSet Name="assoc_6404DB34752B9459F7D78EA6AC306C99" Association="ZUI5_TP_QAD_SPM_SRV.assoc_6404DB34752B9459F7D78EA6AC306C99"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_6404DB34752B9459F7D78EA6AC306C99"/><End EntitySet="ZTAXCLASS_F4" Role="ToRole_assoc_6404DB34752B9459F7D78EA6AC306C99"/></AssociationSet>
+				<AssociationSet Name="RequestDetailToSummaryAsso_AssocSet" Association="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSummaryAsso"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_RequestDetailToSummaryAsso"/><End EntitySet="SummarySet" Role="ToRole_RequestDetailToSummaryAsso"/></AssociationSet>
+				<AssociationSet Name="RequestDetailToSAHeaderAsso_AssocSet" Association="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSAHeaderAsso"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_RequestDetailToSAHeaderAsso"/><End EntitySet="SAHeaderSet" Role="ToRole_RequestDetailToSAHeaderAsso"/></AssociationSet>
+				<AssociationSet Name="AddSAItemToSAItemAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.AddSAItemToSAItemAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="AddSAItemSet" Role="FromRole_AddSAItemToSAItemAsso"/><End EntitySet="SAItemSet" Role="ToRole_AddSAItemToSAItemAsso"/></AssociationSet>
+				<AssociationSet Name="RequestDetailToSAItemMiscDetAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.RequestDetailToSAItemMiscDetAsso"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_RequestDetailToSAItemMiscDetAsso"/><End EntitySet="SAItemMiscDetSet" Role="ToRole_RequestDetailToSAItemMiscDetAsso"/></AssociationSet>
+				<AssociationSet Name="SearchSAtoMsgAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.SearchSAtoMsgAsso" sap:creatable="false" sap:updatable="false"
+					sap:deletable="false" sap:content-version="1"><End EntitySet="SearchSASet" Role="FromRole_SearchSAtoMsgAsso"/><End EntitySet="MsgSet" Role="ToRole_SearchSAtoMsgAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_DDCE3A8A460AFD117B7AE7228360038A" Association="ZUI5_TP_QAD_SPM_SRV.assoc_DDCE3A8A460AFD117B7AE7228360038A"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_DDCE3A8A460AFD117B7AE7228360038A"/><End EntitySet="ZQSPM_SHIPTO_CUSTOMER" Role="ToRole_assoc_DDCE3A8A460AFD117B7AE7228360038A"/></AssociationSet>
+				<AssociationSet Name="HierarchyToApprLogAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.HierarchyToApprLogAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="HierarchySet" Role="FromRole_HierarchyToApprLogAsso"/><End EntitySet="ApprLogSet" Role="ToRole_HierarchyToApprLogAsso"/></AssociationSet>
+				<AssociationSet Name="assoc_B9F6C1A3B859F0FD69C9C4E6C1E0E1FC" Association="ZUI5_TP_QAD_SPM_SRV.assoc_B9F6C1A3B859F0FD69C9C4E6C1E0E1FC"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_B9F6C1A3B859F0FD69C9C4E6C1E0E1FC"/><End EntitySet="ZQSPM_IC_SUPPLIER" Role="ToRole_assoc_B9F6C1A3B859F0FD69C9C4E6C1E0E1FC"/></AssociationSet>
+				<AssociationSet Name="assoc_B7774564D8915CFB62CD17BD176CB596" Association="ZUI5_TP_QAD_SPM_SRV.assoc_B7774564D8915CFB62CD17BD176CB596"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_B7774564D8915CFB62CD17BD176CB596"/><End EntitySet="ZQSPM_SALESACCOUNT" Role="ToRole_assoc_B7774564D8915CFB62CD17BD176CB596"/></AssociationSet>
+				<AssociationSet Name="assoc_30E17D1BB364F82899258BD1303CE4FE" Association="ZUI5_TP_QAD_SPM_SRV.assoc_30E17D1BB364F82899258BD1303CE4FE"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_30E17D1BB364F82899258BD1303CE4FE"/><End EntitySet="ZGL_ACCOUNT_F4" Role="ToRole_assoc_30E17D1BB364F82899258BD1303CE4FE"/></AssociationSet>
+				<AssociationSet Name="assoc_30950D0BBAF5E69E2189B5F7F3C47355" Association="ZUI5_TP_QAD_SPM_SRV.assoc_30950D0BBAF5E69E2189B5F7F3C47355"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZQSPM_ERPLIST" Role="FromRole_assoc_30950D0BBAF5E69E2189B5F7F3C47355"/><End EntitySet="ZQSPM_SITE_FROM" Role="ToRole_assoc_30950D0BBAF5E69E2189B5F7F3C47355"/></AssociationSet>
+				<AssociationSet Name="OldSAItemMatnrAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.OldSAItemMatnrAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="RequestDetailSet" Role="FromRole_OldSAItemMatnrAsso"/><End EntitySet="SAItemSet" Role="ToRole_OldSAItemMatnrAsso"/></AssociationSet>
+				<AssociationSet Name="AddSAItemToSAItemPricingAssoSet" Association="ZUI5_TP_QAD_SPM_SRV.AddSAItemToSAItemPricingAsso" sap:creatable="false"
+					sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="AddSAItemSet" Role="FromRole_AddSAItemToSAItemPricingAsso"/><End EntitySet="SAItemPricingDetSet" Role="ToRole_AddSAItemToSAItemPricingAsso"/></AssociationSet>
+			</EntityContainer><Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.SchemaVersion" String="1.0.0"/>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZUI5_TP_QAD_SPM_SRV.ZQSPM_3P_RRCODE_PRTType/req_type">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="F4 qad spm request type"/><PropertyValue Property="CollectionPath" String="ZQSPM_REQUESTTYPE"/><PropertyValue Property="SearchSupported" Bool="false"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="req_type"/><PropertyValue Property="ValueListProperty" String="ReqType"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Type"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="RequestTypeDesc"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self" href="./sap/ZUI5_TP_QAD_SPM_SRV/$metadata"/><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version" href="./sap/ZUI5_TP_QAD_SPM_SRV/$metadata"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>
