@@ -1,0 +1,7 @@
+FILE: webapp/controller/Main.controller.js
+Line 252: S4 Retrofit: no-deprecated-api: Replaced deprecated synchronous getTable() with async getTableAsync()
+Line 253: S4 Retrofit: as required since UI5 1.60.0; table setup now runs inside the resolved Promise callback
+Line 254: S4 Retrofit: to avoid synchronous table access; old getTable() call removed entirely (not commented out)
+
+FILE: webapp/manifest.json
+Line -: Changed by AI fix: 2 issue(s) resolved
