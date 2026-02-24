@@ -1,0 +1,202 @@
+[
+  {
+    "file": "webapp/controller/Main.controller.js",
+    "line": 252,
+    "change": "1.60.0;",
+    "old": "(see source)",
+    "new": "oValueHelpDialog.getTableAsync().then(function (oTable) {",
+    "reason": "getTable() → getTableAsync() (deprecated since 1.60.0; replaced to prevent synchronous calls)"
+  },
+  {
+    "file": "webapp/controller/Main.controller.js",
+    "line": 273,
+    "change": "searchEnabled",
+    "old": "(see source)",
+    "new": "/* Old: var oFilterBar = new FilterBar({",
+    "reason": "searchEnabled → removed (deprecated property of FilterBar; no direct replacement, basic search handled via setBasicSearch)"
+  },
+  {
+    "file": "webapp/manifest.json",
+    "line": 2,
+    "change": "no-outdated-manifest-version",
+    "old": "(see source)",
+    "new": "(fixed by AI)",
+    "reason": "manifest.json must be migrated to Version 2"
+  },
+  {
+    "file": "webapp/manifest.json",
+    "line": 58,
+    "change": "no-legacy-ui5-version-in-manifest",
+    "old": "(see source)",
+    "new": "(fixed by AI)",
+    "reason": "Use UI5 version 1.136.0 or higher in manifest.json"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 37,
+    "change": "1.84,",
+    "old": "<fb:FilterBar reset=\"onReset\" search=\".onSearch\" class=\"FilterBarClass\" showClearButton=\"true\" showClearOnFB=\"true\" id=\"filterBar\"",
+    "new": "<fb:FilterBar reset=\"onReset\" search=\".onSearch\" class=\"FilterBarClass\" showClearOnFB=\"true\" id=\"filterBar\"",
+    "reason": "showClearButton → (removed) (deprecated since 1.84, no replacement; users select Variant instead)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 42,
+    "change": "1.26.1)",
+    "old": "<fb:FilterGroupItem label='{/#SearchSA/SellingErp/@sap:label}' groupName='_sellingErp' mandatory='true' name='SellingErp' visibleInAdvancedArea='true'>",
+    "new": "<fb:FilterGroupItem label='{/#SearchSA/SellingErp/@sap:label}' groupName='_sellingErp' mandatory='true' name='SellingErp'",
+    "reason": "visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 47,
+    "change": "onSelect",
+    "old": "<Select selectedKey=\"{objectView>/SellingErp}\" id='_SellingErp' change='onSelect'",
+    "new": "<Select selectedKey=\"{objectView>/SellingErp}\" id='_SellingErp' change='.onSelect'",
+    "reason": "onSelect → .onSelect (handler must be prefixed with dot for controller methods)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 57,
+    "change": "1.26.1)",
+    "old": "<fb:FilterGroupItem label='{/#SearchSA/QspmSaNo/@sap:label}' groupName='_saNumber' name='QspmSaNo' visibleInAdvancedArea='true'>",
+    "new": "<fb:FilterGroupItem label='{/#SearchSA/QspmSaNo/@sap:label}' groupName='_saNumber' name='QspmSaNo' visibleInFilterBar='true'>",
+    "reason": "visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 65,
+    "change": "1.26.1)",
+    "old": "<fb:FilterGroupItem label='{/#SearchSA/CustomerCode/@sap:label}' groupName='ShiptoCustCode' name='CustomerCode' visibleInAdvancedArea='true'",
+    "new": "<fb:FilterGroupItem label='{/#SearchSA/CustomerCode/@sap:label}' groupName='ShiptoCustCode' name='CustomerCode' visibleInFilterBar='true'",
+    "reason": "visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 70,
+    "change": "1.119,",
+    "old": "<Input id='_ShiptoCustCode' value=\"{objectView>/CustomerCode}\" valueHelpRequest=\".onValueHelpRequested\" showValueHelp=\"true\" valueHelpOnly='true' editable=\"{= ${objectView>/SellingErp} !== '' }\"/>",
+    "new": "<Input id='_ShiptoCustCode' value=\"{objectView>/CustomerCode}\" valueHelpRequest=\".onValueHelpRequested\" showValueHelp=\"true\"",
+    "reason": "valueHelpOnly → (removed) (deprecated since 1.119, no replacement)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 76,
+    "change": "1.26.1)",
+    "old": "<fb:FilterGroupItem label='{/#SearchSA/ShipFromSite/@sap:label}' groupName='shipFromSite' name='SiteCode' visibleInAdvancedArea='true'>",
+    "new": "<fb:FilterGroupItem label='{/#SearchSA/ShipFromSite/@sap:label}' groupName='shipFromSite' name='SiteCode' visibleInFilterBar='true'>",
+    "reason": "visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 80,
+    "change": "1.119,",
+    "old": "<Input value=\"{objectView>/ShipFromSite}\" id='_ShipSitesellERP' valueHelpRequest=\".onValueHelpRequested\" showValueHelp=\"true\" valueHelpOnly='true' editable=\"{= ${objectView>/SellingErp} !== '' }\"/>",
+    "new": "<Input value=\"{objectView>/ShipFromSite}\" id='_ShipSitesellERP' valueHelpRequest=\".onValueHelpRequested\" showValueHelp=\"true\"",
+    "reason": "valueHelpOnly → (removed) (deprecated since 1.119, no replacement)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 86,
+    "change": "1.26.1)",
+    "old": "<fb:FilterGroupItem label='{/#SearchSA/SellingMatnr/@sap:label}' groupName='AdientMatnr' name='AdientMatnr' visibleInAdvancedArea='true'>",
+    "new": "<fb:FilterGroupItem label='{/#SearchSA/SellingMatnr/@sap:label}' groupName='AdientMatnr' name='AdientMatnr' visibleInFilterBar='true'>",
+    "reason": "visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 90,
+    "change": "1.119,",
+    "old": "<Input value=\"{objectView>/SellingMatnr}\" id='SellingMatnrsellERP' valueHelpRequest=\".onValueHelpRequested\" showValueHelp=\"true\" valueHelpOnly='true' editable=\"{= ${objectView>/SellingErp} !== '' }\"/>",
+    "new": "<Input value=\"{objectView>/SellingMatnr}\" id='SellingMatnrsellERP' valueHelpRequest=\".onValueHelpRequested\" showValueHelp=\"true\"",
+    "reason": "valueHelpOnly → (removed) (deprecated since 1.119, no replacement)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 96,
+    "change": "1.26.1)",
+    "old": "<fb:FilterGroupItem mandatory='true' label='{/#SearchSA/BuyingErp/@sap:label}' groupName='buyingErp' name='BuyingErp' visibleInAdvancedArea='true'>",
+    "new": "<fb:FilterGroupItem mandatory='true' label='{/#SearchSA/BuyingErp/@sap:label}' groupName='buyingErp' name='BuyingErp'",
+    "reason": "visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 101,
+    "change": "onSelect",
+    "old": "<Select selectedKey=\"{objectView>/BuyingErp}\" change='onSelect'",
+    "new": "<Select selectedKey=\"{objectView>/BuyingErp}\" change='.onSelect'",
+    "reason": "onSelect → .onSelect (handler must be prefixed with dot for controller methods)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 111,
+    "change": "1.26.1)",
+    "old": "<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/QspmBuySaNo/@sap:label}' groupName='buyingSANo' name='QspmBuySaNo' visibleInAdvancedArea='true'>",
+    "new": "<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/QspmBuySaNo/@sap:label}' groupName='buyingSANo' name='QspmBuySaNo'",
+    "reason": "visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 120,
+    "change": "1.26.1)",
+    "old": "<fb:FilterGroupItem label='{/#SearchSA/SuppCode/@sap:label}' groupName='SupplierCode' name='SuppCode' mandatory=\"true\" visibleInAdvancedArea='true'>",
+    "new": "<fb:FilterGroupItem label='{/#SearchSA/SuppCode/@sap:label}' groupName='SupplierCode' name='SuppCode' mandatory=\"true\"",
+    "reason": "visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 125,
+    "change": "1.119,",
+    "old": "<Input editable=\"{= ${objectView>/SellingErp} !== '' }\" value=\"{objectView>/SuppCode}\" valueHelpRequest=\".onValueHelpRequested\" showValueHelp=\"true\" valueHelpOnly='true'/>",
+    "new": "<Input editable=\"{= ${objectView>/SellingErp} !== '' }\" value=\"{objectView>/SuppCode}\" valueHelpRequest=\".onValueHelpRequested\"",
+    "reason": "valueHelpOnly → (removed) (deprecated since 1.119, no replacement)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 131,
+    "change": "1.26.1)",
+    "old": "<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/ShipToSite/@sap:label}' groupName='shipToSite' name='ShipToSiteCode' visibleInAdvancedArea='true'>",
+    "new": "<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/ShipToSite/@sap:label}' groupName='shipToSite' name='ShipToSiteCode'",
+    "reason": "visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 136,
+    "change": "1.119,",
+    "old": "<Input editable=\"{= ${objectView>/SellingErp} !== '' }\" value=\"{objectView>/ShipToSite}\" valueHelpRequest=\".onValueHelpRequested\" showValueHelp=\"true\" valueHelpOnly='true'/>",
+    "new": "<Input editable=\"{= ${objectView>/SellingErp} !== '' }\" value=\"{objectView>/ShipToSite}\" valueHelpRequest=\".onValueHelpRequested\"",
+    "reason": "valueHelpOnly → (removed) (deprecated since 1.119, no replacement)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 141,
+    "change": "1.26.1)",
+    "old": "<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/BuyingMatnr/@sap:label}' groupName='BuyAdientMatnr' name='BuyAdientMatnr' visibleInAdvancedArea='true'>",
+    "new": "<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/BuyingMatnr/@sap:label}' groupName='BuyAdientMatnr' name='BuyAdientMatnr'",
+    "reason": "visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 146,
+    "change": "1.119,",
+    "old": "<Input editable=\"{= ${objectView>/SellingErp} !== '' }\" value=\"{objectView>/BuyingMatnr}\" valueHelpRequest=\".onValueHelpRequested\" showValueHelp=\"true\" valueHelpOnly='true'/>",
+    "new": "<Input editable=\"{= ${objectView>/SellingErp} !== '' }\" value=\"{objectView>/BuyingMatnr}\" valueHelpRequest=\".onValueHelpRequested\"",
+    "reason": "valueHelpOnly → (removed) (deprecated since 1.119, no replacement)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 154,
+    "change": "1.119)",
+    "old": "<t:Table enableColumnReordering=\"true\" selectionBehavior=\"RowOnly\" selectionMode=\"Single\" rows=\"{path: 'oSearchSAModel>/'}\" visibleRowCount=\"10\" rowSelectionChange=\"onSARowSelect\" id=\"tabSearchSA\" fixedColumnCount=\"3\" enableCustomFilter=\"onTableFilter\">",
+    "new": "<!-- S4 Retrofit: onSARowSelect → .onSARowSelect (handler must be prefixed with dot for controller methods) -->",
+    "reason": "visibleRowCount → rowMode aggregation with t:Fixed (deprecated since 1.119)"
+  },
+  {
+    "file": "webapp/view/Main.view.xml",
+    "line": 156,
+    "change": "onSARowSelect",
+    "old": "rowSelectionChange=\"onSARowSelect\"",
+    "new": "<t:Table enableColumnReordering=\"true\" selectionBehavior=\"RowOnly\" selectionMode=\"Single\" rows=\"{path: 'oSearchSAModel>/'}\"",
+    "reason": "onSARowSelect → .onSARowSelect (handler must be prefixed with dot for controller methods)"
+  }
+]

@@ -6,8 +6,12 @@ sap.ui.define([
 	"sap/ui/comp/valuehelpdialog/ValueHelpDialog",
 	"sap/m/MessageToast",
 	"sap/m/MessageBox",
-	"com/adient/ZQSPM_IC_CPRICE/model/constants"
-], function (Controller, JSONModel, Filter, FilterOperator, ValueHelpDialog, MessageToast, MessageBox, constants) {
+	"com/adient/ZQSPM_IC_CPRICE/model/constants",
+	"sap/m/SearchField",
+	"sap/ui/comp/filterbar/FilterBar",
+	"sap/ui/core/BusyIndicator",
+	"sap/ui/Device"
+], function (Controller, JSONModel, Filter, FilterOperator, ValueHelpDialog, MessageToast, MessageBox, constants, SearchField, FilterBar, BusyIndicator, Device) {
 	"use strict";
 	var oView,
 		oViewModel,
@@ -233,7 +237,7 @@ sap.ui.define([
 				supportRangesOnly: false,
 				key: this.aKeys[0],
 				descriptionKey: this.aDescr[0],
-				stretch: sap.ui.Device.system.phone,
+				stretch: Device.system.phone,
 				ok: function (oControlEvent) {
 					that.onValueHelpOkPress(oControlEvent, oSource, oValueHelpDialog, evts.Etset, evts.oBindingInfo, evts);
 				},
@@ -245,34 +249,45 @@ sap.ui.define([
 				}
 			});
 			oView.addDependent(oValueHelpDialog);
-			var oTable = oValueHelpDialog.getTable();
-			oTable.setModel(evts.oColModel, "columns");
-			oTable.setVisibleRowCountMode("Interactive");
-			oTable.setVisibleRowCount(10);
-			if (oTable.bindRows) {
-				if (evts.oBindingInfo && (evts.oBindingInfo === '/ShipToSiteCode' || evts.oBindingInfo === '/CreditTerm' || evts.oBindingInfo ===
-						'/ShipFromSite' ||
-						evts.oBindingInfo === '/TaxClass' || evts.oBindingInfo === '/TaxUsage' || evts.oBindingInfo === '/PurTaxUsage' || evts.oBindingInfo ===
-						'/SuppCode' ||
-						evts.oBindingInfo === '/PurTaxClass' || evts.oBindingInfo === '/PurCreditTerm' || evts.oBindingInfo === '/BilltoSiteCode' ||
-						evts.oBindingInfo === '/SiteCode' || evts.oBindingInfo === '/AdientMatnr' || evts.oBindingInfo === '/BuyAdientMatnr' ||
-						evts.oBindingInfo === '/ShipToSite' || evts.oBindingInfo === '/BuyingMatnr' || evts.oBindingInfo === '/SellingMatnr')) {
-					oTable.setModel(oView.getModel('ThirdPartySrvModel'))
+			// S4 Retrofit: getTable() → getTableAsync() (deprecated since 1.60.0; replaced to prevent synchronous calls)
+			oValueHelpDialog.getTableAsync().then(function (oTable) {
+				oTable.setModel(evts.oColModel, "columns");
+				oTable.setVisibleRowCountMode("Interactive");
+				oTable.setVisibleRowCount(10);
+				if (oTable.bindRows) {
+					if (evts.oBindingInfo && (evts.oBindingInfo === '/ShipToSiteCode' || evts.oBindingInfo === '/CreditTerm' || evts.oBindingInfo ===
+							'/ShipFromSite' ||
+							evts.oBindingInfo === '/TaxClass' || evts.oBindingInfo === '/TaxUsage' || evts.oBindingInfo === '/PurTaxUsage' || evts.oBindingInfo ===
+							'/SuppCode' ||
+							evts.oBindingInfo === '/PurTaxClass' || evts.oBindingInfo === '/PurCreditTerm' || evts.oBindingInfo === '/BilltoSiteCode' ||
+							evts.oBindingInfo === '/SiteCode' || evts.oBindingInfo === '/AdientMatnr' || evts.oBindingInfo === '/BuyAdientMatnr' ||
+							evts.oBindingInfo === '/ShipToSite' || evts.oBindingInfo === '/BuyingMatnr' || evts.oBindingInfo === '/SellingMatnr')) {
+						oTable.setModel(oView.getModel('ThirdPartySrvModel'));
 
+					}
+
+					oTable.bindAggregation("rows", evts.Entityset);
 				}
-
-				oTable.bindAggregation("rows", evts.Entityset);
-			}
-			var oFilterBar = new sap.ui.comp.filterbar.FilterBar({
+				oValueHelpDialog.update();
+			});
+			// S4 Retrofit: searchEnabled → removed (deprecated property of FilterBar; no direct replacement, basic search handled via setBasicSearch)
+			/* Old: var oFilterBar = new FilterBar({
 				advancedMode: true,
 				filterBarExpanded: false,
 				showGoOnFB: false,
 				searchEnabled: true,
 				showFilterConfiguration: false,
 				useToolbar: true
+			}); */
+			var oFilterBar = new FilterBar({
+				advancedMode: true,
+				filterBarExpanded: false,
+				showGoOnFB: false,
+				showFilterConfiguration: false,
+				useToolbar: true
 			});
 			if (oFilterBar.setBasicSearch) {
-				oFilterBar.setBasicSearch(new sap.m.SearchField({
+				oFilterBar.setBasicSearch(new SearchField({
 					showSearchButton: true,
 					placeholder: evts.basSearchDes,
 					liveChange: function (event) {
@@ -284,11 +299,10 @@ sap.ui.define([
 				}));
 			}
 			oValueHelpDialog.setFilterBar(oFilterBar);
-			oValueHelpDialog.update();
 			oValueHelpDialog.open();
 		},
 		_funCallValueHelpModel: function (entitySet, oFilters, evts) {
-			sap.ui.core.BusyIndicator.show(0);
+			BusyIndicator.show(0);
 			var that = this;
 			var oDataModel = this.getOwnerComponent().getModel('ThirdPartySrvModel');
 			evts.oColModel.getData().cols.forEach(function (item) {
@@ -301,10 +315,10 @@ sap.ui.define([
 					oView.getModel("oValueHelpModel").setData(oData.results);
 					evts.Entityset = "oValueHelpModel>/";
 					that.configValuehelpF4s(evts, oSource);
-					sap.ui.core.BusyIndicator.hide();
+					BusyIndicator.hide();
 				},
 				error: function (oResp) {
-					sap.ui.core.BusyIndicator.hide();
+					BusyIndicator.hide();
 				}
 
 			});
