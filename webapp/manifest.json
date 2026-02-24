@@ -1,5 +1,7 @@
 {
-	"_version": "1.12.0",
+	// S4 Retrofit: Updated root _version from 1.12.0 to 2.0.0 to comply with Manifest Version 2 requirements (no-outdated-manifest-version)
+	/* Old: "_version": "1.12.0", */
+	"_version": "2.0.0",
 	"sap.app": {
 		"id": "com.adient.ZQSPM_IC_CPRICE",
 		"type": "application",
@@ -55,7 +57,9 @@
 			"id": "Main"
 		},
 		"dependencies": {
-			"minUI5Version": "1.65.6",
+			// S4 Retrofit: Updated minUI5Version from 1.65.6 to 1.136.0 to meet minimum UI5 version requirement (no-legacy-ui5-version-in-manifest)
+			/* Old: "minUI5Version": "1.65.6", */
+			"minUI5Version": "1.136.0",
 			"libs": {
 				"sap.ui.layout": {},
 				"sap.ui.core": {},

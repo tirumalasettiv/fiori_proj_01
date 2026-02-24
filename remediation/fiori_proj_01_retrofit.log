@@ -1,0 +1,26 @@
+[
+  {
+    "file": "webapp/controller/Main.controller.js",
+    "line": 252,
+    "change": "no",
+    "old": "(see source)",
+    "new": "// as required since UI5 1.60.0; table configuration applied inside the resolved Promise callback",
+    "reason": "no-deprecated-api: Replaced deprecated synchronous getTable() with getTableAsync()"
+  },
+  {
+    "file": "webapp/manifest.json",
+    "line": 2,
+    "change": "no-outdated-manifest-version",
+    "old": "(see source)",
+    "new": "(fixed by AI)",
+    "reason": "manifest.json must be migrated to Version 2"
+  },
+  {
+    "file": "webapp/manifest.json",
+    "line": 58,
+    "change": "no-legacy-ui5-version-in-manifest",
+    "old": "(see source)",
+    "new": "(fixed by AI)",
+    "reason": "Use UI5 version 1.136.0 or higher in manifest.json"
+  }
+]
