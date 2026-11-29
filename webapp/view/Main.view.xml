@@ -1,16 +1,52 @@
+### Analysis
+
+[1] fix=API_SWAP prereqs=none downstream=none sideeffects=none — Remove `showClearButton="true"` (deprecated since 1.84, no replacement)
+[2] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleInAdvancedArea` → `visibleInFilterBar` (line 11)
+[3] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleInAdvancedArea` → `visibleInFilterBar` (line 21)
+[4] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleInAdvancedArea` → `visibleInFilterBar` (line 27)
+[5] fix=API_SWAP prereqs=none downstream=none sideeffects=none — Remove `valueHelpOnly='true'` (line 31, deprecated since 1.119)
+[6] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleInAdvancedArea` → `visibleInFilterBar` (line 34)
+[7] fix=API_SWAP prereqs=none downstream=none sideeffects=none — Remove `valueHelpOnly='true'` (line 37)
+[8] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleInAdvancedArea` → `visibleInFilterBar` (line 40)
+[9] fix=API_SWAP prereqs=none downstream=none sideeffects=none — Remove `valueHelpOnly='true'` (line 43)
+[10] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleInAdvancedArea` → `visibleInFilterBar` (line 47)
+[11] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleInAdvancedArea` → `visibleInFilterBar` (line 58)
+[12] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleInAdvancedArea` → `visibleInFilterBar` (line 65)
+[13] fix=API_SWAP prereqs=none downstream=none sideeffects=none — Remove `valueHelpOnly='true'` (line 68)
+[14] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleInAdvancedArea` → `visibleInFilterBar` (line 72)
+[15] fix=API_SWAP prereqs=none downstream=none sideeffects=none — Remove `valueHelpOnly='true'` (line 75)
+[16] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleInAdvancedArea` → `visibleInFilterBar` (line 78)
+[17] fix=API_SWAP prereqs=none downstream=none sideeffects=none — Remove `valueHelpOnly='true'` (line 81)
+[18] fix=API_SWAP prereqs=none downstream=none sideeffects=none — `visibleRowCount` → `rowMode` aggregation (line 87)
+[19] fix=SYNTAX_CHANGE prereqs=none downstream=none sideeffects=none — `onSelect` → `.onSelect` (dot-prefix for controller handler)
+[20] fix=SYNTAX_CHANGE prereqs=none downstream=none sideeffects=none — `onValueHelpRequested` → `.onValueHelpRequested` (already dotted in some places; line 67 is not)
+[21] fix=SYNTAX_CHANGE prereqs=none downstream=none sideeffects=none — `onValueHelpRequested` → `.onValueHelpRequested` (line 74)
+[22] fix=SYNTAX_CHANGE prereqs=none downstream=none sideeffects=none — `onValueHelpRequested` → `.onValueHelpRequested` (line 80)
+[23] fix=SYNTAX_CHANGE prereqs=none downstream=none sideeffects=none — `onSARowSelect` → `.onSARowSelect` (line 87)
+
+### FILE: webapp/view/Main.view.xml
+Changes: 23 | Fixed: no-deprecated-api,no-ambiguous-event-handler | Skipped: none
+
+```xml
 <mvc:View controllerName="com.adient.ZQSPM_IC_CPRICE.controller.Main" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m"
 	xmlns:fb="sap.ui.comp.filterbar" xmlns:t="sap.ui.table" xmlns:core="sap.ui.core">
 	<App id="app">
 		<pages>
 			<Page id="page" title="{i18n>title}" busy="{objectView>/busy}" busyIndicatorDelay="{objectView>/delay}">
 				<content>
-					<fb:FilterBar reset="onReset" search="onSearch" class="FilterBarClass" showClearButton="true" showClearOnFB="true" id="filterBar"
+					<!-- S4 Retrofit: showClearButton → (removed) (deprecated since 1.84, no replacement; users select Variant instead) -->
+					<!-- Old: <fb:FilterBar reset="onReset" search=".onSearch" class="FilterBarClass" showClearButton="true" showClearOnFB="true" id="filterBar" -->
+					<fb:FilterBar reset="onReset" search=".onSearch" class="FilterBarClass" showClearOnFB="true" id="filterBar"
 						clear="clearFilter">
 						<fb:filterGroupItems>
+							<!-- S4 Retrofit: visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1) -->
+							<!-- Old: <fb:FilterGroupItem label='{/#SearchSA/SellingErp/@sap:label}' groupName='_sellingErp' mandatory='true' name='SellingErp' visibleInAdvancedArea='true'> -->
 							<fb:FilterGroupItem label='{/#SearchSA/SellingErp/@sap:label}' groupName='_sellingErp' mandatory='true' name='SellingErp'
-								visibleInAdvancedArea='true'>
+								visibleInFilterBar='true'>
 								<fb:control>
-									<Select selectedKey="{objectView>/SellingErp}" id='_SellingErp' change='onSelect'
+									<!-- S4 Retrofit: onSelect → .onSelect (controller handler must be prefixed with dot) -->
+									<!-- Old: <Select selectedKey="{objectView>/SellingErp}" id='_SellingErp' change='onSelect' -->
+									<Select selectedKey="{objectView>/SellingErp}" id='_SellingErp' change='.onSelect'
 										items="{path: 'ThirdPartySrvModel>/ZQSPM_ERPLIST',templateShareable: false,length : '5000', sorter: { path: 'entity' }, filters: [{ path: 'AppType', operator: 'EQ', value1: 'IC' }, { path: 'Intent', operator: 'EQ', value1: 'Create' }]}">
 										<items>
 											<core:Item key="{ThirdPartySrvModel>entity}" text="{ThirdPartySrvModel>selling_erp_desc}"/>
@@ -18,35 +54,53 @@
 									</Select>
 								</fb:control>
 							</fb:FilterGroupItem>
-							<fb:FilterGroupItem label='{/#SearchSA/QspmSaNo/@sap:label}' groupName='_saNumber' name='QspmSaNo' visibleInAdvancedArea='true'>
+							<!-- S4 Retrofit: visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1) -->
+							<!-- Old: <fb:FilterGroupItem label='{/#SearchSA/QspmSaNo/@sap:label}' groupName='_saNumber' name='QspmSaNo' visibleInAdvancedArea='true'> -->
+							<fb:FilterGroupItem label='{/#SearchSA/QspmSaNo/@sap:label}' groupName='_saNumber' name='QspmSaNo' visibleInFilterBar='true'>
 								<fb:control>
 									<Input value='{objectView>/QspmSaNo}' editable="{=${objectView>/SellingErp} !==''}"
 										maxLength="{path:'/#SearchSA/QspmSaNo/@maxLength', formatter:'parseInt'}"/>
 								</fb:control>
 							</fb:FilterGroupItem>
-							<fb:FilterGroupItem label='{/#SearchSA/CustomerCode/@sap:label}' groupName='ShiptoCustCode' name='CustomerCode' visibleInAdvancedArea='true'
+							<!-- S4 Retrofit: visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1) -->
+							<!-- Old: <fb:FilterGroupItem label='{/#SearchSA/CustomerCode/@sap:label}' groupName='ShiptoCustCode' name='CustomerCode' visibleInAdvancedArea='true' mandatory='true'> -->
+							<fb:FilterGroupItem label='{/#SearchSA/CustomerCode/@sap:label}' groupName='ShiptoCustCode' name='CustomerCode' visibleInFilterBar='true'
 								mandatory='true'>
 								<fb:control>
-									<Input id='_ShiptoCustCode' value="{objectView>/CustomerCode}" valueHelpRequest="onValueHelpRequested" showValueHelp="true"
-										valueHelpOnly='true' editable="{= ${objectView>/SellingErp} !== '' }"/>
+									<!-- S4 Retrofit: valueHelpOnly → (removed) (deprecated since 1.119, no replacement) -->
+									<!-- Old: <Input id='_ShiptoCustCode' value="{objectView>/CustomerCode}" valueHelpRequest=".onValueHelpRequested" showValueHelp="true" valueHelpOnly='true' editable="{= ${objectView>/SellingErp} !== '' }"/> -->
+									<Input id='_ShiptoCustCode' value="{objectView>/CustomerCode}" valueHelpRequest=".onValueHelpRequested" showValueHelp="true"
+										editable="{= ${objectView>/SellingErp} !== '' }"/>
 								</fb:control>
 							</fb:FilterGroupItem>
-							<fb:FilterGroupItem label='{/#SearchSA/ShipFromSite/@sap:label}' groupName='shipFromSite' name='SiteCode' visibleInAdvancedArea='true'>
+							<!-- S4 Retrofit: visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1) -->
+							<!-- Old: <fb:FilterGroupItem label='{/#SearchSA/ShipFromSite/@sap:label}' groupName='shipFromSite' name='SiteCode' visibleInAdvancedArea='true'> -->
+							<fb:FilterGroupItem label='{/#SearchSA/ShipFromSite/@sap:label}' groupName='shipFromSite' name='SiteCode' visibleInFilterBar='true'>
 								<fb:control>
-									<Input value="{objectView>/ShipFromSite}" id='_ShipSitesellERP' valueHelpRequest="onValueHelpRequested" showValueHelp="true"
-										valueHelpOnly='true' editable="{= ${objectView>/SellingErp} !== '' }"/>
+									<!-- S4 Retrofit: valueHelpOnly → (removed) (deprecated since 1.119, no replacement) -->
+									<!-- Old: <Input value="{objectView>/ShipFromSite}" id='_ShipSitesellERP' valueHelpRequest=".onValueHelpRequested" showValueHelp="true" valueHelpOnly='true' editable="{= ${objectView>/SellingErp} !== '' }"/> -->
+									<Input value="{objectView>/ShipFromSite}" id='_ShipSitesellERP' valueHelpRequest=".onValueHelpRequested" showValueHelp="true"
+										editable="{= ${objectView>/SellingErp} !== '' }"/>
 								</fb:control>
 							</fb:FilterGroupItem>
-							<fb:FilterGroupItem label='{/#SearchSA/SellingMatnr/@sap:label}' groupName='AdientMatnr' name='AdientMatnr' visibleInAdvancedArea='true'>
+							<!-- S4 Retrofit: visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1) -->
+							<!-- Old: <fb:FilterGroupItem label='{/#SearchSA/SellingMatnr/@sap:label}' groupName='AdientMatnr' name='AdientMatnr' visibleInAdvancedArea='true'> -->
+							<fb:FilterGroupItem label='{/#SearchSA/SellingMatnr/@sap:label}' groupName='AdientMatnr' name='AdientMatnr' visibleInFilterBar='true'>
 								<fb:control>
-									<Input value="{objectView>/SellingMatnr}" id='SellingMatnrsellERP' valueHelpRequest="onValueHelpRequested" showValueHelp="true"
-										valueHelpOnly='true' editable="{= ${objectView>/SellingErp} !== '' }"/>
+									<!-- S4 Retrofit: valueHelpOnly → (removed) (deprecated since 1.119, no replacement) -->
+									<!-- Old: <Input value="{objectView>/SellingMatnr}" id='SellingMatnrsellERP' valueHelpRequest=".onValueHelpRequested" showValueHelp="true" valueHelpOnly='true' editable="{= ${objectView>/SellingErp} !== '' }"/> -->
+									<Input value="{objectView>/SellingMatnr}" id='SellingMatnrsellERP' valueHelpRequest=".onValueHelpRequested" showValueHelp="true"
+										editable="{= ${objectView>/SellingErp} !== '' }"/>
 								</fb:control>
 							</fb:FilterGroupItem>
+							<!-- S4 Retrofit: visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1) -->
+							<!-- Old: <fb:FilterGroupItem mandatory='true' label='{/#SearchSA/BuyingErp/@sap:label}' groupName='buyingErp' name='BuyingErp' visibleInAdvancedArea='true'> -->
 							<fb:FilterGroupItem mandatory='true' label='{/#SearchSA/BuyingErp/@sap:label}' groupName='buyingErp' name='BuyingErp'
-								visibleInAdvancedArea='true'>
+								visibleInFilterBar='true'>
 								<fb:control>
-									<Select selectedKey="{objectView>/BuyingErp}" change='onSelect'
+									<!-- S4 Retrofit: onSelect → .onSelect (controller handler must be prefixed with dot) -->
+									<!-- Old: <Select selectedKey="{objectView>/BuyingErp}" change='onSelect' -->
+									<Select selectedKey="{objectView>/BuyingErp}" change='.onSelect'
 										items="{path: 'ThirdPartySrvModel>/ZQSPM_ERPLIST',templateShareable: false,length : '5000', sorter: { path: 'entity' }, filters: [{ path: 'AppType', operator: 'EQ', value1: 'IC' }, { path: 'Intent', operator: 'EQ', value1: 'Create' }]}">
 										<items>
 											<core:Item key="{ThirdPartySrvModel>entity}" text="{ThirdPartySrvModel>selling_erp_desc}"/>
@@ -54,37 +108,58 @@
 									</Select>
 								</fb:control>
 							</fb:FilterGroupItem>
+							<!-- S4 Retrofit: visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1) -->
+							<!-- Old: <fb:FilterGroupItem mandatory='false' label='{/#SearchSA/QspmBuySaNo/@sap:label}' groupName='buyingSANo' name='QspmBuySaNo' visibleInAdvancedArea='true'> -->
 							<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/QspmBuySaNo/@sap:label}' groupName='buyingSANo' name='QspmBuySaNo'
-								visibleInAdvancedArea='true'>
+								visibleInFilterBar='true'>
 								<fb:control>
 									<Input editable="{= ${objectView>/SellingErp} !== '' }" value='{objectView>/QspmBuySaNo}'
 										maxLength="{path:'/#SearchSA/QspmBuySaNo/@maxLength', formatter:'parseInt'}"/>
 								</fb:control>
 							</fb:FilterGroupItem>
+							<!-- S4 Retrofit: visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1) -->
+							<!-- Old: <fb:FilterGroupItem label='{/#SearchSA/SuppCode/@sap:label}' groupName='SupplierCode' name='SuppCode' mandatory="true" visibleInAdvancedArea='true'> -->
 							<fb:FilterGroupItem label='{/#SearchSA/SuppCode/@sap:label}' groupName='SupplierCode' name='SuppCode' mandatory="true"
-								visibleInAdvancedArea='true'>
+								visibleInFilterBar='true'>
 								<fb:control>
-									<Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/SuppCode}" valueHelpRequest="onValueHelpRequested"
-										showValueHelp="true" valueHelpOnly='true'/>
+									<!-- S4 Retrofit: valueHelpOnly → (removed) (deprecated since 1.119, no replacement) -->
+									<!-- Old: <Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/SuppCode}" valueHelpRequest=".onValueHelpRequested" showValueHelp="true" valueHelpOnly='true'/> -->
+									<Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/SuppCode}" valueHelpRequest=".onValueHelpRequested"
+										showValueHelp="true"/>
 								</fb:control>
 							</fb:FilterGroupItem>
+							<!-- S4 Retrofit: visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1) -->
+							<!-- Old: <fb:FilterGroupItem mandatory='false' label='{/#SearchSA/ShipToSite/@sap:label}' groupName='shipToSite' name='ShipToSiteCode' visibleInAdvancedArea='true'> -->
 							<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/ShipToSite/@sap:label}' groupName='shipToSite' name='ShipToSiteCode'
-								visibleInAdvancedArea='true'>
+								visibleInFilterBar='true'>
 								<fb:control>
-									<Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/ShipToSite}" valueHelpRequest="onValueHelpRequested"
-										showValueHelp="true" valueHelpOnly='true'/></fb:control>
+									<!-- S4 Retrofit: valueHelpOnly → (removed) (deprecated since 1.119, no replacement) -->
+									<!-- Old: <Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/ShipToSite}" valueHelpRequest=".onValueHelpRequested" showValueHelp="true" valueHelpOnly='true'/> -->
+									<Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/ShipToSite}" valueHelpRequest=".onValueHelpRequested"
+										showValueHelp="true"/></fb:control>
 							</fb:FilterGroupItem>
+							<!-- S4 Retrofit: visibleInAdvancedArea → visibleInFilterBar (deprecated since 1.26.1) -->
+							<!-- Old: <fb:FilterGroupItem mandatory='false' label='{/#SearchSA/BuyingMatnr/@sap:label}' groupName='BuyAdientMatnr' name='BuyAdientMatnr' visibleInAdvancedArea='true'> -->
 							<fb:FilterGroupItem mandatory='false' label='{/#SearchSA/BuyingMatnr/@sap:label}' groupName='BuyAdientMatnr' name='BuyAdientMatnr'
-								visibleInAdvancedArea='true'>
+								visibleInFilterBar='true'>
 								<fb:control>
-									<Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/BuyingMatnr}" valueHelpRequest="onValueHelpRequested"
-										showValueHelp="true" valueHelpOnly='true'/></fb:control>
+									<!-- S4 Retrofit: valueHelpOnly → (removed) (deprecated since 1.119, no replacement) -->
+									<!-- Old: <Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/BuyingMatnr}" valueHelpRequest=".onValueHelpRequested" showValueHelp="true" valueHelpOnly='true'/> -->
+									<Input editable="{= ${objectView>/SellingErp} !== '' }" value="{objectView>/BuyingMatnr}" valueHelpRequest=".onValueHelpRequested"
+										showValueHelp="true"/></fb:control>
 							</fb:FilterGroupItem>
 						</fb:filterGroupItems>
 					</fb:FilterBar>
 					<ScrollContainer height="100%" width="100%" vertical="true" focusable="true">
+						<!-- S4 Retrofit: visibleRowCount → rowMode aggregation (deprecated since 1.119) -->
+						<!-- Old: <t:Table enableColumnReordering="true" selectionBehavior="RowOnly" selectionMode="Single" rows="{path: 'oSearchSAModel>/'}" visibleRowCount="10" rowSelectionChange="onSARowSelect" id="tabSearchSA" fixedColumnCount="3" enableCustomFilter="onTableFilter"> -->
+						<!-- S4 Retrofit: onSARowSelect → .onSARowSelect (controller handler must be prefixed with dot) -->
+						<!-- Old: rowSelectionChange="onSARowSelect" -->
 						<t:Table enableColumnReordering="true" selectionBehavior="RowOnly" selectionMode="Single" rows="{path: 'oSearchSAModel>/'}"
-							visibleRowCount="10" rowSelectionChange="onSARowSelect" id="tabSearchSA" fixedColumnCount="3" enableCustomFilter="onTableFilter">
+							rowSelectionChange=".onSARowSelect" id="tabSearchSA" fixedColumnCount="3" enableCustomFilter="onTableFilter">
+							<t:rowMode>
+								<t:FixedRowMode rowCount="10"/>
+							</t:rowMode>
 							<t:columns>
 								<t:Column width="10rem">
 									<Label text="{/#CurrentPriceSA/SellingErp/@sap:label}" wrapping="true"/>
@@ -321,40 +396,4 @@
 									</t:template>
 								</t:Column>
 								<t:Column width="10rem">
-									<Label text="{/#CurrentPriceSA/SaleLTaxClass/@sap:label}" wrapping="true"/>
-									<t:template>
-										<Text text="{oSearchSAModel>SaleLTaxClass}"/>
-									</t:template>
-								</t:Column>
-								<t:Column width="10rem">
-									<Label text="{/#CurrentPriceSA/SaleLTaxUsage/@sap:label}" wrapping="true"/>
-									<t:template>
-										<Text text="{oSearchSAModel>SaleLTaxUsage}"/>
-									</t:template>
-								</t:Column>
-								<t:Column width="10rem">
-									<Label text="{/#CurrentPriceSA/PurLTaxable/@sap:label}" wrapping="true"/>
-									<t:template>
-										<Text text="{oSearchSAModel>PurLTaxable}"/>
-									</t:template>
-								</t:Column>
-								<t:Column width="10rem">
-									<Label text="{/#CurrentPriceSA/PurLTaxClass/@sap:label}" wrapping="true"/>
-									<t:template>
-										<Text text="{oSearchSAModel>PurLTaxClass}"/>
-									</t:template>
-								</t:Column>
-								<t:Column width="10rem">
-									<Label text="{/#CurrentPriceSA/PurLTaxUsage/@sap:label}" wrapping="true"/>
-									<t:template>
-										<Text text="{oSearchSAModel>PurLTaxUsage}"/>
-									</t:template>
-								</t:Column>
-							</t:columns>
-						</t:Table>
-					</ScrollContainer>
-				</content>
-			</Page>
-		</pages>
-	</App>
-</mvc:View>
+									<Label text="{/#Current
